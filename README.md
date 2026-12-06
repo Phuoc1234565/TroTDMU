@@ -1,0 +1,67 @@
+# TrọTDMU · Giai đoạn 1
+
+Nền tảng tìm phòng cho sinh viên Đại học Thủ Dầu Một. Trang chủ và danh sách giới thiệu mở cho khách. Đăng ký qua email tạo hồ sơ sinh viên. Ba trang riêng kiểm tra phiên và vai trò trên server mỗi lần truy cập. Đây là dự án sinh viên độc lập. Hình minh họa trên trang chủ được vẽ bằng CSS.
+
+## Chạy trên Windows / PowerShell
+
+Dùng Node.js 24 LTS (đã chạy với 24.21.0), pnpm 10.34.9 qua Corepack, Next.js 16.5.0. Docker Desktop với Linux engine dùng cho Supabase local. Các phiên bản gói và CLI được ghim trong package.json và pnpm-lock.yaml.
+
+```powershell
+cd D:\TroTDMU
+corepack.cmd pnpm install --frozen-lockfile
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
+```
+
+Chỉ sao chép mẫu khi chưa có `.env.local`. Nếu máy đã có pnpm đúng phiên bản, có thể thay `corepack.cmd pnpm` bằng `pnpm` trong các lệnh bên dưới. Khi chưa cấu hình Supabase, vẫn có thể chạy `pnpm dev` để xem trang chủ và danh sách trống.
+
+### Supabase local
+
+Mở Docker Desktop đã cài và chờ Linux engine sẵn sàng. Tại gốc dự án, chạy lần lượt các lệnh sau. Stack dùng project ID `trotdmu-gd1`. Các cổng 54320–54322 và 54324 cần sẵn sàng. Giữ stack và hộp thư thử nghiệm trên máy phát triển riêng.
+
+```powershell
+corepack.cmd pnpm exec supabase start -x imgproxy,studio,logflare,vector,realtime,storage-api,edge-runtime,postgres-meta,supavisor
+node scripts/local-env.mjs
+corepack.cmd pnpm db:migrate
+corepack.cmd pnpm db:seed
+corepack.cmd pnpm dev
+```
+
+Mở [ứng dụng local](http://127.0.0.1:3000). API Supabase ở cổng 54321, PostgreSQL ở 54322 và [hộp thư Mailpit](http://127.0.0.1:54324) nhận email xác nhận. Dùng cùng một hostname và trình duyệt từ đăng ký đến khi nhấn liên kết. CLI khởi tạo database mới từ thư mục migrations. Sau đó `db:migrate` dùng lịch sử migration của Supabase CLI để áp dụng phần còn thiếu. Chạy lại lệnh này khi thêm migration. Dừng riêng stack của dự án bằng `corepack.cmd pnpm exec supabase stop`.
+
+Script `local-env.mjs` điền URL loopback, publishable key và SITE_URL vào file mẫu. Ứng dụng chỉ cần ba giá trị này. CLI có thể in khóa local khi hiển thị trạng thái; giữ đầu ra đó trên máy cá nhân. Seed dùng Auth Admin API để tạo bốn danh tính giả, đặt mật khẩu ngẫu nhiên riêng từng máy và lưu trong `.local/fixture-trotdmu-gd1.json`. Chỉ dùng file đã được Git bỏ qua này để đăng nhập thủ công. Các tên `student`, `landlordA`, `landlordB`, `admin` trỏ đến bốn tài khoản riêng. Seed có thể chạy lại với cùng file fixture.
+
+### Project dev/test biệt lập
+
+Dùng nhánh này khi chủ dự án đã cấp riêng một project thử có quyền quản trị. Xác nhận đúng project ref trước khi liên kết CLI. Cấu hình Auth **Site URL** là `http://127.0.0.1:3000`, cho phép redirect `http://127.0.0.1:3000/auth/callback`, bật xác nhận email và dùng mẫu email có `{{ .ConfirmationURL }}`.
+
+1. Đặt `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` của project test và `SITE_URL=http://127.0.0.1:3000` trong `.env.local`.
+2. Đăng nhập CLI và chạy `corepack.cmd pnpm exec supabase link --project-ref <ref-dev-test>`.
+3. Trong `.env.test.local`, đặt `TRO_TEST_PROJECT_REF`, `TRO_TEST_DATABASE_URL` (direct hoặc session pooler), `TRO_TEST_SECRET_KEY` (secret/service-role của môi trường thử) và `SUPABASE_DB_PASSWORD` nếu CLI cần. Chỉ script quản trị và kiểm thử đọc file này.
+4. Chạy `db:migrate`, `db:seed`, sau đó `dev` như trên. Script đối chiếu project ref giữa API, DB và CLI trước khi thao tác. File fixture riêng có tên theo ref. Khi chạy Playwright trên project này, đặt thêm `$env:TRO_TEST_PROJECT_REF` trong PowerShell. Ca hộp thư Mailpit chỉ chạy trên local.
+
+### Kiểm thử lại
+
+```powershell
+corepack.cmd pnpm lint
+corepack.cmd pnpm typecheck
+corepack.cmd pnpm test
+corepack.cmd pnpm test:db
+corepack.cmd pnpm build
+corepack.cmd pnpm test:e2e
+```
+
+Test DB cần stack đã migrate/seed. Các assertion quyền sử dụng PostgREST với publishable key và phiên thật của từng người dùng. Kết nối DB cấp quyền cao chỉ phục vụ chuẩn bị và dọn dữ liệu test. Playwright chạy Edge trên Windows, tái sử dụng server cổng 3000 hoặc tự mở bản build. Có thể đặt `$env:PLAYWRIGHT_CHANNEL='chrome'` nếu dùng Chrome. Bộ E2E tạo một tài khoản sinh viên mới khi kiểm tra email. Để chạy riêng các ca công khai và chuyển hướng khách, dùng `corepack.cmd pnpm test:e2e --grep "trang chủ|khách"`.
+
+## Schema và quyền
+
+| Đường dữ liệu | Quyền |
+| --- | --- |
+| `profiles` | Trigger Auth cấp student, bỏ qua role trong metadata. Phiên người dùng chỉ đọc hồ sơ mình, sửa display_name. |
+| `campuses` | Khách đọc mã, tên và tọa độ. Cơ sở seed có nhãn và tọa độ giả lập. |
+| `listings` | Chủ trọ đọc/sửa tin mình, admin đọc để duyệt. DB sinh owner từ phiên, ép pending khi tạo và khi sửa nội dung đã duyệt. Tọa độ tin được làm tròn đến 0,01 độ. |
+| `public_listings` | View chỉ đọc, chiếu danh sách cột cố định cho khách lẫn người đăng nhập. Chỉ trả approved còn hạn. Trạng thái thuê là trường riêng. |
+| `moderate_listing`, `moderation_events` | RPC kiểm tra admin, khóa hàng, kiểm tra chuyển trạng thái, ghi quyết định và lý do trong cùng giao dịch. Admin đọc được nhật ký. |
+
+Migration SQL là nguồn schema duy nhất. PostGIS, unaccent, pg_trgm nằm trong schema extensions. Tuyến nghiệp vụ xác minh người dùng qua Supabase Auth rồi đọc DB theo phiên. Proxy làm mới cookie. Trang riêng đọc động. Danh sách giao diện GĐ1 là trạng thái trống có chủ đích.
+
+Xem [bằng chứng nghiệm thu và ranh giới GĐ2](docs/progress.md).
