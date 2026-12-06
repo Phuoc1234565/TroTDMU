@@ -32,12 +32,12 @@ Script `local-env.mjs` điền URL loopback, publishable key và SITE_URL vào f
 
 ### Project dev/test biệt lập
 
-Dùng nhánh này khi chủ dự án đã cấp riêng một project thử có quyền quản trị. Xác nhận đúng project ref trước khi liên kết CLI. Cấu hình Auth **Site URL** là `http://127.0.0.1:3000`, cho phép redirect `http://127.0.0.1:3000/auth/callback`, bật xác nhận email và dùng mẫu email có `{{ .ConfirmationURL }}`.
+Dùng nhánh này khi chủ dự án đã cấp riêng một project thử có quyền quản trị. Xác nhận đúng project ref trước khi liên kết CLI. Bản hosted dùng Site URL HTTPS chính thức của staging và callback cùng origin. Phước cấu hình Confirm Email, tên miền gửi, Custom SMTP và mẫu thư trong Dashboard theo [hướng dẫn gửi email](docs/email-setup.md).
 
-1. Đặt `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` của project test và `SITE_URL=http://127.0.0.1:3000` trong `.env.local`.
+1. Đặt `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` của project test và `SITE_URL` là origin HTTPS chính thức vào môi trường chạy staging. Dùng workspace local + Mailpit riêng khi thử trên loopback.
 2. Đăng nhập CLI và chạy `corepack.cmd pnpm exec supabase link --project-ref <ref-dev-test>`.
 3. Trong `.env.test.local`, đặt `TRO_TEST_PROJECT_REF`, `TRO_TEST_DATABASE_URL` (direct hoặc session pooler), `TRO_TEST_SECRET_KEY` (secret/service-role của môi trường thử) và `SUPABASE_DB_PASSWORD` nếu CLI cần. Chỉ script quản trị và kiểm thử đọc file này.
-4. Chạy `db:migrate`, `db:seed`, sau đó `dev` như trên. Script đối chiếu project ref giữa API, DB và CLI trước khi thao tác. File fixture riêng có tên theo ref. Khi chạy Playwright trên project này, đặt thêm `$env:TRO_TEST_PROJECT_REF` trong PowerShell. Ca hộp thư Mailpit chỉ chạy trên local.
+4. Để kiểm thử schema trên project dev/test biệt lập, dùng cấu hình API đúng ref trong workspace riêng rồi chạy `db:migrate` và `db:seed`. Script đối chiếu project ref giữa API, DB và CLI trước khi thao tác. File fixture riêng có tên theo ref. Khi chạy các ca Playwright dùng fixture này, đặt thêm `$env:TRO_TEST_PROJECT_REF` trong PowerShell. Nghiệm thu email online dùng tài khoản đăng ký mới tại staging và hộp thư test do Phước chỉ định. Bộ Mailpit E2E chạy trên local.
 
 ### Kiểm thử lại
 

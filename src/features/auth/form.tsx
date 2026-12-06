@@ -3,6 +3,7 @@ import { useActionState } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { authenticate } from "./actions";
+import { ConfirmationForm } from "./confirmation";
 import type { Area, AuthState } from "./rules";
 export function AuthForm({
   mode,
@@ -18,6 +19,8 @@ export function AuthForm({
     authenticate.bind(null, mode),
     {},
   );
+  if (state.confirmation)
+    return <ConfirmationForm initial={state.confirmation} />;
   return (
     <div className="panel">
       <Link href="/" className="back">
@@ -31,8 +34,9 @@ export function AuthForm({
       </p>
       {callbackError && (
         <p role="alert">
-          Liên kết xác nhận không hợp lệ hoặc đã hết hạn. Hãy mở liên kết mới
-          nhất trên trình duyệt đã đăng ký.
+          Liên kết không hợp lệ, đã dùng hoặc đã hết hạn. Nếu đã xác nhận, hãy
+          đăng nhập. Bạn cũng có thể yêu cầu thư mới và mở trên cùng trình
+          duyệt.
         </p>
       )}
       <form action={action}>
@@ -59,11 +63,17 @@ export function AuthForm({
         />
         {signup && <small id="hint">Ít nhất 8 ký tự.</small>}
         {state.error && <p role="alert">{state.error}</p>}
-        {state.message && <p role="status">{state.message}</p>}
         <Button disabled={pending}>
           {pending ? "Đang xử lý…" : signup ? "Đăng ký" : "Đăng nhập"}
         </Button>
       </form>
+      {!signup && (
+        <p>
+          <Link className="back" href="/xac-nhan-email">
+            Gửi lại email xác nhận
+          </Link>
+        </p>
+      )}
       <Link
         className="back"
         href={

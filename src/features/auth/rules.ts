@@ -23,4 +23,5 @@ export const signupFields = loginFields.extend({
     .min(8, "Mật khẩu cần ít nhất 8 ký tự.")
     .max(72, "Dùng tối đa 72 ký tự."),
 });
-export type AuthState = { error?: string; message?: string };
+export type Confirmation = { email: string; retryAt: number; mailpit?: string };
+export type AuthState = { error?: string; confirmation?: Confirmation };

@@ -12,6 +12,10 @@ export async function GET(request: NextRequest) {
     : "/dang-nhap?xac-nhan=loi";
   return new Response(null, {
     status: 303,
-    headers: { Location: path, "Cache-Control": "private, no-store" },
+    headers: {
+      Location: path,
+      "Cache-Control": "private, no-store",
+      "Referrer-Policy": "no-referrer",
+    },
   });
 }
