@@ -1,8 +1,9 @@
 import { z } from "zod";
 export const areas = ["/tai-khoan", "/chu-tro", "/admin"] as const;
 export type Area = (typeof areas)[number];
-export function destination(value: unknown): Area {
-  return areas.find((area) => area === value) ?? "/tai-khoan";
+const tenantDestinations = ["hop-dong", "dien-nuoc", "hoa-don", "chi-phi", "ho-so"].map((view) => `/tai-khoan?muc=${view}`);
+export function destination(value: unknown): string {
+  return [...areas, ...tenantDestinations].find((area) => area === value) ?? "/tai-khoan";
 }
 export function canEnter(role: unknown, area: Area) {
   if (!["student", "landlord", "admin"].some((known) => known === role))

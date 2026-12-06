@@ -19,7 +19,7 @@ Chỉ sao chép mẫu khi chưa có `.env.local`. Nếu máy đã có pnpm đún
 Mở Docker Desktop đã cài và chờ Linux engine sẵn sàng. Tại gốc dự án, chạy lần lượt các lệnh sau. Stack dùng project ID `trotdmu-gd1`. Các cổng 54320–54322 và 54324 cần sẵn sàng. Giữ stack và hộp thư thử nghiệm trên máy phát triển riêng.
 
 ```powershell
-corepack.cmd pnpm exec supabase start -x imgproxy,studio,logflare,vector,realtime,storage-api,edge-runtime,postgres-meta,supavisor
+corepack.cmd pnpm exec supabase start -x imgproxy,studio,logflare,vector,realtime,edge-runtime,postgres-meta,supavisor
 node scripts/local-env.mjs
 corepack.cmd pnpm db:migrate
 corepack.cmd pnpm db:seed
@@ -65,3 +65,11 @@ Test DB cần stack đã migrate/seed. Các assertion quyền sử dụng PostgR
 Migration SQL là nguồn schema duy nhất. PostGIS, unaccent, pg_trgm nằm trong schema extensions. Tuyến nghiệp vụ xác minh người dùng qua Supabase Auth rồi đọc DB theo phiên. Proxy làm mới cookie. Trang riêng đọc động. Danh sách giao diện GĐ1 là trạng thái trống có chủ đích.
 
 Xem [bằng chứng nghiệm thu và ranh giới GĐ2](docs/progress.md).
+
+## GĐ2 · Đăng và duyệt tin
+
+- Trên máy đã dùng GĐ1, dừng riêng stack TroTDMU bằng corepack pnpm exec supabase stop --project-id trotdmu-gd1 (giữ volume). Chạy lại lệnh start ở trên để bật Storage rồi chạy corepack pnpm db:migrate và corepack pnpm db:seed.
+- Sau khi có .env.local từ hướng dẫn trên, chạy node scripts/local-photo-env.mjs để thêm khóa Storage server-only dành cho stack local. Restart Next nếu đã chạy. Tùy chọn: chạy node scripts/seed-listing-demo.mjs để thêm phòng minh họa có ảnh. Không dùng script này trên Supabase online, không đưa khóa vào NEXT_PUBLIC_ hay Git.
+- Dùng fixture local: chủ trọ vào /chu-tro để gửi tin; quản trị vào /admin để duyệt; cửa sổ không đăng nhập xem /phong-tro. Chỉ dùng ảnh giả lập hoặc ảnh có quyền sử dụng. Tin mẫu luôn cần được đánh dấu.
+- Ảnh lưu trong bucket riêng, được chuyển sang WebP và bỏ metadata trước khi lưu. URL ảnh cùng website kiểm tra trạng thái tin ở mỗi yêu cầu, không cấp link ký từ Storage. Đổi nội dung đã duyệt sẽ quay về chờ duyệt; cập nhật tình trạng phòng không đổi trạng thái duyệt.
+- Không áp migration GĐ2 lên project Supabase online đã dùng thử email nếu chưa kiểm tra/đồng bộ lịch sử migration GĐ1. Không seed tài khoản mẫu trên đó.

@@ -68,7 +68,7 @@ test("anon chỉ đọc projection công khai, không đọc bảng quản lý, 
   const [row] = await visible(item.id);
   assert.deepEqual(
     Object.keys(row).sort(),
-    "id campus_id slug title description rent_vnd area approx_lat approx_lng availability confirmed_at expires_at"
+    "id campus_id slug title description rent_vnd area approx_lat approx_lng availability confirmed_at expires_at deposit_vnd recurring_vnd one_time_vnd electricity_unit_vnd water_unit_vnd is_demo photo_ids"
       .split(" ")
       .sort(),
   );
@@ -255,5 +255,35 @@ test("DB kiểm tra tọa độ và giá", async () => {
       ...extra,
     });
     assert.equal(result.error?.code, "23514");
+  }
+});
+
+
+test("GD2 validates costs and puts reviewed cost changes back in queue", async () => {
+  const row = await create(a, "cost-review", { deposit_vnd: 800000, recurring_vnd: 0 });
+  value(await moderate(row.id, "approved"));
+  assert.equal((await visible(row.id))[0].recurring_vnd, 0);
+  assert.equal((await visible(row.id))[0].deposit_vnd, 800000);
+  assert.equal((await listings(a).update({ deposit_vnd: -1 }).eq("id", row.id)).error?.code, "23514");
+  value(await listings(a).update({ availability: "rented" }).eq("id", row.id));
+  assert.equal((await visible(row.id))[0].availability, "rented");
+  value(await listings(a).update({ deposit_vnd: 900000 }).eq("id", row.id));
+  assert.deepEqual(await visible(row.id), []);
+});
+
+test("GD2 never issues a raw Storage link to public or session roles", async () => {
+  const store = api(db.url, db.secret).storage.from("listing-photos");
+  const object = run + "/fixture.webp";
+  const bytes = await (await import("sharp")).default({create:{width:2,height:2,channels:3,background:"#ffffff"}}).webp().toBuffer();
+  value(await store.upload(object, bytes, { contentType:"image/webp" }));
+  try {
+    value(await store.download(object));
+    for (const client of [anon, student, a, b, admin]) {
+      const bucket = client.storage.from("listing-photos");
+      assert.ok((await bucket.download(object)).error);
+      assert.ok((await bucket.createSignedUrl(object,60)).error);
+    }
+  } finally {
+    value(await store.remove([object]));
   }
 });

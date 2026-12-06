@@ -527,3 +527,219 @@ footer .brand-mark {
     gap: 8px;
   }
 }
+
+
+/* GĐ2 · listing workflows */
+.listing-stack { display: grid; gap: 20px; min-width: 0; }
+.listing-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; flex-wrap:wrap; padding:25px; border:1px solid var(--line); border-radius:18px; background:linear-gradient(135deg,#ecf1e3,#fcfbf0); }
+.listing-heading h1 { margin:.32em 0 .22em; font-size:clamp(29px,5vw,48px); font-weight:650; letter-spacing:-.05em; overflow-wrap:anywhere; }
+.listing-heading p,.listing-surface p,.listing-fees,.listing-badge { color:var(--muted); line-height:1.65; font-size:14px; }
+.listing-surface { padding:clamp(16px,3vw,27px); border:1px solid var(--line); border-radius:16px; background:#fffef8!important; min-width:0; overflow-wrap:anywhere; }
+.listing-notice { padding:13px 16px; border:1px solid #c3d3bd; border-radius:10px; background:#eef5e8; }
+.listing-inline { display:flex; flex-wrap:wrap; align-items:center; gap:12px; }
+.listing-inline svg { flex:none; margin:0; }
+.listing-badges { display:flex; gap:7px; flex-wrap:wrap; }
+.listing-badge { display:inline-flex; width:fit-content; padding:4px 10px; border-radius:999px; background:#e5efdf; color:#35583e; font-size:12px; font-weight:600; }
+.listing-badge.quiet { background:#ecece4; color:#4d574e; }
+.listing-badge.sample { background:#f5eaca; color:#674b20; }
+.room-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr)); gap:18px; }
+.room-card { padding:0; overflow:hidden; background:#fffef8!important; }
+.room-card .listing-photo { border-radius:0; }
+.room-card-body { padding:17px; display:grid; gap:8px; }
+.room-card-body h2 { font-size:20px; overflow-wrap:anywhere; }
+.room-card-body p { margin:0; }
+.room-card-body strong { color:#285039; font-size:19px; }
+.room-card-body small { color:var(--muted); font-size:12px; }
+.listing-photo { width:100%; height:auto; aspect-ratio:3/2; display:block; object-fit:cover; border-radius:11px; background:#e9eee0; }
+.listing-photo-empty { display:grid; justify-content:center; align-content:center; justify-items:center; gap:8px; font-size:13px; color:var(--muted); }
+.listing-photo-empty svg { margin:0; }
+.listing-detail > .listing-photo-empty { aspect-ratio:auto; min-height:120px; }
+.listing-photos { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr)); gap:12px; }
+.listing-managed { display:grid; grid-template-columns:minmax(130px,230px) minmax(0,1fr); gap:18px; }
+.listing-managed h2,.listing-surface h2 { font-size:24px; }
+.listing-description { white-space:pre-wrap; overflow-wrap:anywhere; line-height:1.75; }
+.listing-editor,.listing-detail { max-width:900px; margin-inline:auto; }
+.listing-form { display:grid; gap:17px; }
+.listing-form label { display:grid; gap:6px; font-size:14px; font-weight:600; min-width:0; }
+.listing-form input:not([type=checkbox]),.listing-form textarea,.listing-form select,.listing-inline select { width:100%; min-width:0; background:#fff; color:var(--ink); border:1px solid #a2ad9d; border-radius:9px; min-height:44px; padding:10px 12px; }
+.listing-inline select { width:auto; max-width:100%; }
+.listing-form select:focus-visible,.listing-form textarea:focus-visible,.listing-inline select:focus-visible { outline:3px solid #92651b; outline-offset:2px; }
+.listing-form textarea { min-height:100px; resize:vertical; }
+.listing-form fieldset { display:grid; gap:10px; border:1px solid var(--line); padding:12px; border-radius:10px; min-width:0; }
+.listing-form legend { font-weight:700; padding:0 6px; }
+.listing-form p { margin:0; }
+.listing-grid-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+.listing-form .listing-check { display:flex; align-items:center; min-height:44px; gap:8px; }
+.listing-check input { width:18px; height:18px; accent-color:var(--moss); }
+.listing-error { color:#8c2e26!important; }
+.listing-cost { display:grid; gap:12px; }
+.listing-total { display:grid; gap:5px; padding:13px; border-radius:10px; background:#edf2e5; }
+.listing-total strong { font-size:clamp(20px,3vw,31px); }
+.listing-total small { color:var(--muted); }
+.listing-fees { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px 16px; }
+.listing-fees > div { display:flex; justify-content:space-between; gap:6px; border-bottom:1px solid var(--line); padding:6px 0; }
+.listing-fees dd { margin:0; text-align:right; font-weight:600; }
+.listing-surface summary { cursor:pointer; font-weight:600; margin-bottom:8px; }
+@media(max-width:620px) {
+  .listing-managed,.listing-grid-two,.listing-fees { grid-template-columns:1fr; }
+  .listing-heading { padding:19px; }
+}
+
+
+/* GĐ2 · student journey */
+.student-home { display:grid; gap:28px; min-width:0; }
+.student-bar,.student-section,.student-trail { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.student-bar { padding:10px 16px; background:#fffef8; border:1px solid var(--line); border-radius:14px; }
+.student-bar nav { display:flex; flex-wrap:wrap; gap:10px; }
+.student-bar nav a { padding:0 11px; border-radius:8px; }
+.student-bar nav a[aria-current] { background:#e9f0e3; text-decoration:none; }
+.student-brand,.student-note-title,.student-location,.student-jump { display:flex; align-items:center; gap:8px; }
+.student-brand { font-weight:700; }
+.student-hero { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); align-items:end; gap:26px; padding:clamp(22px,5vw,47px); border-radius:23px; color:#f8f9f0; background:radial-gradient(ellipse at 90% 0%,#49705a,#214a38 60%,#1c4134); }
+.student-hero .eyebrow { color:#d3dfbf; }
+.student-hero .eyebrow span { background:#d2ba83; }
+.student-hero h1 { font-size:clamp(34px,6vw,62px); line-height:1.12; letter-spacing:-.065em; font-weight:700; margin:13px 0; overflow-wrap:anywhere; }
+.student-hero p:not(.eyebrow) { color:#e0eadb; line-height:1.72; font-size:14px; max-width:530px; }
+.student-actions { display:flex; flex-wrap:wrap; align-items:center; gap:12px 17px; margin-top:23px; }
+.student-actions .button { background:#f2e0b5; color:#283f30; }
+.student-actions .button:hover { background:#fff0cc; }
+.student-jump { padding:7px 0; min-height:44px; font-size:13px; font-weight:600; }
+.student-jump:hover { text-decoration:underline; }
+.student-tip { display:flex; align-items:flex-start; gap:13px; padding:20px; border-radius:15px; border:1px solid #ffffff3d; background:#ffffff13; }
+.student-tip h2 { font-size:19px; margin-bottom:7px; letter-spacing:-.02em; }
+.student-icon { display:grid; place-items:center; flex:none; width:42px; height:42px; border-radius:12px; background:#d6c091; color:#243f30; }
+.student-anchor { scroll-margin-top:24px; }
+.student-section .back,.student-room .back { gap:6px; }
+.student-section h2 { margin-top:4px; }
+.student-room-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; }
+.student-room { min-width:0; padding:0; border-radius:15px; overflow:hidden; background:#fffef8!important; }
+.student-room .listing-photo { border-radius:0; aspect-ratio:2.3; }
+.student-room-body { display:grid; gap:8px; padding:15px 17px 9px; }
+.student-room-body h3 { overflow-wrap:anywhere; }
+.student-room-body p { margin:0; font-size:13px; }
+.student-room-body svg { margin:0; }
+.student-room-price { color:#244d38; } .student-room-price small { color:var(--muted); }
+.student-bottom { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:16px; }
+.student-note,.student-empty { padding:19px; background:#fffef8; border:1px solid var(--line); border-radius:14px; min-width:0; }
+.student-empty { display:flex; align-items:flex-start; gap:13px; }
+.student-note-title h2 { font-size:21px; }
+.student-note ol { list-style:decimal; padding-left:22px; margin:10px 0 0; }
+.student-note li,.student-note p,.student-empty p { font-size:14px; line-height:1.72; color:var(--muted); }
+.student-note li + li { margin-top:4px; }
+.student-email { overflow-wrap:anywhere; margin-top:7px; }
+.student-note form { margin-top:10px; }
+@media(max-width:760px) {
+  .student-hero,.student-bottom { grid-template-columns:1fr; }
+  .student-room-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:480px) {
+  .student-home { gap:21px; }
+  .student-room-grid { grid-template-columns:1fr; }
+  .student-bar { padding:8px 10px; }
+  .student-bar nav a { padding:0 8px; }
+  .student-hero { gap:17px; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .student-room { transition:box-shadow .2s ease, border-color .2s ease; }
+  .student-room:hover { border-color:#8fa58e; box-shadow:0 6px 16px #28483814; }
+}
+
+
+.student-budget { display:grid; gap:10px; }
+.student-input-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+.student-budget label { display:grid; gap:5px; font-size:13px; font-weight:600; min-width:0; }
+.student-budget input { width:100%; min-width:0; min-height:43px; border:1px solid #a2ad9d; border-radius:9px; padding:8px 10px; background:white; }
+.student-budget-result { padding:10px 12px; background:#edf3e7; border-radius:9px; margin-top:12px; }
+.student-budget-result p+p { margin-top:4px; }
+.student-checklist { display:grid; gap:8px; list-style:none; margin:12px 0; padding:0; }
+.student-checklist label { display:flex; align-items:center; gap:9px; border:1px solid var(--line); border-radius:8px; padding:8px; font-size:13px; line-height:1.5; min-height:44px; cursor:pointer; }
+.student-checklist input { accent-color:var(--moss); flex:none; width:16px; height:16px; }
+.student-note [role=status] svg { display:inline-block; vertical-align:text-bottom; }
+.student-note [role=alert] { color:#8c2e26; }
+.student-note > .button + p { margin-top:8px; font-size:12px; }
+@media(max-width:400px) { .student-input-grid { grid-template-columns:1fr; } }
+
+/* Student view: browse first, keep account tools on their own screens. */
+.student-tabs { display:flex; gap:8px; border-bottom:1px solid var(--line); }
+.student-tabs a { display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:45px; padding:0 13px; text-align:center; font-size:13px; font-weight:600; color:var(--muted); border-bottom:2px solid transparent; text-decoration:none; }
+.student-tabs a:hover,.student-tabs a[aria-current="page"] { color:#21533d; }
+.student-tabs a[aria-current="page"] { border-bottom-color:#357352; }
+.student-tabs svg { flex:none; }
+.student-hero-compact { position:relative; overflow:hidden; grid-template-columns:minmax(0,1fr) minmax(130px,.38fr); align-items:center; padding:clamp(22px,4vw,40px); }
+.student-hero-compact h1,.student-page-title h1 { font-size:clamp(30px,4vw,51px); letter-spacing:-.04em; line-height:1.15; }
+.student-hero-compact .student-actions { margin-top:16px; }
+.student-hero-art { width:min(100%,180px); aspect-ratio:1; margin-inline:auto; display:grid; place-items:center; background:#ffffff0e; border:1px solid #b8d4bf45; border-radius:50%; position:relative; color:#d6e2ba; }
+.student-hero-art svg:first-child { width:45%; height:45%; }
+.student-hero-art svg:last-child { position:absolute; top:16%; right:17%; color:#edce8b; }
+.student-section > div > p,.student-page-title p { color:var(--muted); font-size:14px; margin-top:6px; }
+.student-room { border:1px solid var(--line); }
+.student-profile { width:min(100%,540px); }
+@media(max-width:620px) { .student-hero-compact { grid-template-columns:1fr; } .student-hero-art { display:none; } .student-tabs { gap:2px; } .student-tabs a { padding-inline:8px; font-size:12px; } }
+@media(max-width:350px) { .student-tabs svg { display:none; } }
+
+/* Family rental landing and private tenant area. */
+.rental-home { padding:clamp(18px,4vw,45px) 0 38px; display:grid; gap:clamp(28px,5vw,62px); }
+.rental-hero { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.98fr); align-items:center; background:#f2ecdf; border:1px solid #dfdacd; border-radius:24px; padding:clamp(16px,3vw,34px); gap:clamp(16px,3vw,35px); }
+.rental-copy { padding:clamp(6px,2vw,24px); }
+.rental-kicker { display:flex; align-items:center; gap:7px; font-size:11px; letter-spacing:.12em; font-weight:700; color:#54634d; }
+.rental-copy h1 { font-size:clamp(33px,5vw,65px); line-height:1.06; letter-spacing:-.055em; font-weight:700; margin:14px 0 17px; }
+.rental-copy h1 em { color:#436853; display:block; font-style:normal; font-family:Georgia,serif; font-weight:500; letter-spacing:-.02em; }
+.rental-copy > p:not(.rental-kicker),.rental-resident p:not(.rental-kicker),.rental-vacancies > p:not(.rental-kicker) { line-height:1.72; font-size:14px; color:var(--muted); }
+.rental-actions { display:flex; gap:8px 16px; flex-wrap:wrap; margin-top:22px; }
+.rental-actions .back { gap:5px; }
+.rental-picture { margin:0; position:relative; min-width:0; }
+.rental-picture img { display:block; width:100%; height:auto; border-radius:15px; }
+.rental-picture figcaption { margin:8px 2px 0; font-size:11px; color:#53584a; min-height:auto; }
+.rental-vacancies,.rental-resident,.tenant-section { display:grid; gap:15px; }
+.rental-vacancies h2,.rental-resident h2 { font-size:clamp(24px,3vw,35px); line-height:1.2; font-weight:700; letter-spacing:-.035em; }
+.rental-resident { align-items:center; grid-template-columns:minmax(0,1fr) auto auto; background:#e6eddf; padding:clamp(16px,3vw,30px); border-radius:16px; }
+.rental-resident a { display:flex; align-items:center; gap:9px; min-height:44px; padding-inline:12px; background:#fafbf4; border:1px solid #cad5c5; border-radius:10px; font-size:13px; font-weight:700; }
+.rental-resident a:hover { background:white; text-decoration:underline; }
+.rental-resident h2 { margin:6px 0; }
+.student-tabs { flex-wrap:wrap; }
+.student-hero-compact { background:radial-gradient(ellipse at 100% 15%,#5b7964,#274936 60%,#203d31); }
+.tenant-record-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr)); gap:15px; }
+.tenant-record h2,.tenant-empty h2 { font-size:20px; font-weight:700; margin-block:4px; overflow-wrap:anywhere; }
+.tenant-breakdown { margin-block:12px; }
+.tenant-breakdown div,.tenant-record-head { display:flex; justify-content:space-between; gap:8px; align-items:baseline; }
+.tenant-breakdown div { border-bottom:1px solid var(--line); padding:8px 0; font-size:13px; }
+.tenant-breakdown dd { font-weight:600; text-align:right; }
+.tenant-total { color:#224b35; font-size:16px!important; font-weight:700; }
+.tenant-terms { white-space:pre-wrap; overflow-wrap:anywhere; }
+.tenant-meters { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
+.tenant-meters > div { background:#edf1e7; border-radius:10px; padding:11px; overflow-wrap:anywhere; }
+.tenant-meters h3 { display:flex; gap:5px; align-items:center; font-weight:700; }
+.tenant-link-code { margin-block:12px; font-size:13px; }
+.tenant-link-code summary { cursor:pointer; font-weight:600; }
+.tenant-link-code code { overflow-wrap:anywhere; }
+.tenant-inline-link { text-decoration:underline; font-weight:700; }
+.tenant-pay { max-width:280px; }
+.student-budget :is(textarea,select) { width:100%; min-height:44px; border:1px solid #a2ad9d; border-radius:9px; padding:8px 10px; background:white; }
+@media(max-width:760px) {
+  .top { flex-wrap:wrap; padding-block:7px; gap:0 8px; }
+  .top > nav { flex-wrap:wrap; justify-content:flex-start; gap:1px 13px; width:100%; font-size:12px; }
+  .top > nav .account-link { padding-inline:9px; }
+  .top > nav a { min-height:40px; }
+  .rental-hero,.rental-resident { grid-template-columns:minmax(0,1fr); }
+  .rental-picture img { max-height:300px; object-fit:cover; }
+  .rental-resident a { width:fit-content; }
+}
+
+@media(max-width:760px) {
+  .top { position:relative; }
+  .top > nav .account-link { position:absolute; top:7px; right:0; }
+  .rental-picture img { max-height:226px; object-fit:cover; }
+}
+
+.rental-filters { display:flex; align-items:end; flex-wrap:wrap; gap:12px; padding:13px; border:1px solid var(--line); border-radius:12px; background:#fffcf3; }
+.rental-filters label { flex:1 1 160px; max-width:260px; }
+.tenant-summary { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px; background:#e7eee1; border:1px solid #d0dbc9; border-radius:13px; padding:15px 18px; }
+.tenant-summary strong { color:#214b36; font-size:23px; font-weight:700; }
+.tenant-summary p { font-size:13px; color:var(--muted); }
+@media print {
+  body:has(.tenant-print-ready) > header,body:has(.tenant-print-ready) > footer,
+  body:has(.tenant-print-ready) .student-tabs,body:has(.tenant-print-ready) .tenant-print,
+  body:has(.tenant-print-ready) .skip { display:none !important; }
+  body:has(.tenant-print-ready) { color:black; background:white; }
+  body:has(.tenant-print-ready) .tenant-record { break-inside:avoid; }
+}

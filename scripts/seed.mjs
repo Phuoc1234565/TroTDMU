@@ -81,7 +81,7 @@ try {
       row = value(
         await owner
           .from("listings")
-          .insert(exampleListing(campus.id, slug))
+          .insert({ ...exampleListing(campus.id, slug), is_demo: true })
           .select("id,review_status")
           .single(),
       );

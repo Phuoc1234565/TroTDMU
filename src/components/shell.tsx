@@ -16,7 +16,10 @@ export function Header() {
       <div className="wrap top">
         <Brand />
         <nav aria-label="Điều hướng chính">
-          <Link href="/phong-tro">Phòng trọ</Link>
+          <Link href="/phong-tro?trang-thai=con-trong">Phòng trống</Link>
+          <Link href="/tai-khoan?muc=hop-dong">Hợp đồng</Link>
+          <Link href="/tai-khoan?muc=dien-nuoc">Điện nước</Link>
+          <Link href="/tai-khoan?muc=hoa-don">Hóa đơn</Link>
           <Link href="/tai-khoan" className="account-link">
             <UserRound size={16} />
             Tài khoản

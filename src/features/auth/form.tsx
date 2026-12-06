@@ -4,14 +4,14 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { authenticate } from "./actions";
 import { ConfirmationForm } from "./confirmation";
-import type { Area, AuthState } from "./rules";
+import type { AuthState } from "./rules";
 export function AuthForm({
   mode,
   next,
   callbackError,
 }: {
   mode: "signup" | "login";
-  next: Area;
+  next: string;
   callbackError?: boolean;
 }) {
   const signup = mode === "signup";

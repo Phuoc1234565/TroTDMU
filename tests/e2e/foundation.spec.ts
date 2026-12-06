@@ -26,7 +26,7 @@ for (const width of [390, 1280]) {
     await page.setViewportSize({ width, height: 844 });
     await page.goto("/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText(
-      "quanh TDMU",
+      "Một chỗ ở cho",
     );
     await page.evaluate(() => document.fonts.ready.then(() => true));
     expect(
@@ -35,9 +35,15 @@ for (const width of [390, 1280]) {
     await page.getByRole("link", { name: "Xem phòng trọ" }).click();
     await expect(
       page.getByRole("heading", {
-        name: "Chưa có tin phòng trong bản giới thiệu",
+        name: "Phòng còn trống", level: 1,
       }),
     ).toBeVisible();
+    await page.getByLabel("Tiền thuê tối đa (₫/tháng)").fill("0");
+    await page.getByLabel("Sắp xếp").selectOption("gia-tang");
+    await page.getByRole("button", { name: "Áp dụng" }).click();
+    await expect(page.getByRole("heading", {name:"Không có phòng khớp mức giá"})).toBeVisible();
+    await page.getByRole("link", { name: "Bỏ lọc" }).click();
+    await expect(page.getByLabel("Tiền thuê tối đa (₫/tháng)")).toBeEmpty();
   });
 }
 test("khách truy cập admin phải đăng nhập", async ({ page }) => {
@@ -56,10 +62,11 @@ test("student đăng nhập, reload, bị chặn admin, đăng xuất", async ({
   ).toBeVisible();
   await page.getByRole("link", { name: "Về tài khoản" }).click();
   await expect(page).toHaveURL("http://127.0.0.1:3000/tai-khoan");
-  await expect(page.getByText("Vai trò · Sinh viên")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tìm phòng hợp túi tiền" })).toBeVisible();
   const response = await page.reload();
   expect(response?.headers()["cache-control"]).toContain("no-store");
-  await expect(page.getByText("Vai trò · Sinh viên")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tìm phòng hợp túi tiền" })).toBeVisible();
+  await page.getByRole("link", { name: "Hồ sơ", exact: true }).click();
   await page.getByRole("button", { name: "Đăng xuất" }).click();
   await expect(page).toHaveURL("http://127.0.0.1:3000/dang-nhap");
   await page.goto("/tai-khoan");
@@ -143,7 +150,8 @@ test("đăng ký và xác nhận email qua hộp thư local", async ({
   );
   await page.goto(href);
   await expect(page).toHaveURL("http://127.0.0.1:3000/tai-khoan");
-  await expect(page.getByText("Vai trò · Sinh viên")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tìm phòng hợp túi tiền" })).toBeVisible();
+  await page.getByRole("link", { name: "Hồ sơ", exact: true }).click();
   await page.getByRole("button", { name: "Đăng xuất" }).click();
   await expect(page).toHaveURL(/\/dang-nhap$/);
   await page.goto(href);
@@ -152,7 +160,7 @@ test("đăng ký và xác nhận email qua hộp thư local", async ({
   );
   await fillAccount(page, account);
   await page.getByRole("button", { name: "Đăng nhập" }).click();
-  await expect(page.getByText("Vai trò · Sinh viên")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tìm phòng hợp túi tiền" })).toBeVisible();
 });
 
 test("gửi lại sau giới hạn máy chủ, mở thư mới nhất qua Mailpit", async ({
@@ -185,7 +193,7 @@ test("gửi lại sau giới hạn máy chủ, mở thư mới nhất qua Mailpi
   await resend.click();
   const second = await confirmationMail(request, account.email, first.id);
   await page.goto(second.href);
-  await expect(page.getByText("Vai trò · Sinh viên")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Tìm phòng hợp túi tiền" })).toBeVisible();
 });
 
 test("gửi lại có cùng phản hồi cho email đã xác nhận và email chưa đăng ký", async ({ browser }) => {

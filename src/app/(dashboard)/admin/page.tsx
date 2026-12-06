@@ -1,4 +1,1 @@
-import { Account } from "@/features/auth/account";
-export default function Page() {
-  return <Account area="/admin" />;
-}
+export { Moderation as default } from "@/features/listings/dashboard";
