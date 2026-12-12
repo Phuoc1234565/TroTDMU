@@ -3,14 +3,15 @@ import { createClient } from "@supabase/supabase-js";
 import { publicConfig } from "@/lib/supabase/config";
 import { sessionClient } from "@/lib/supabase/server";
 import type { CostFields } from "./costs";
+import type { Amenity } from "@/features/search/filters";
 
 const noStore: typeof fetch = (input, init) => fetch(input, { ...init, cache: "no-store" });
-const publicFields = "id,campus_id,slug,title,description,rent_vnd,area,approx_lat,approx_lng,availability,confirmed_at,expires_at,deposit_vnd,recurring_vnd,one_time_vnd,electricity_unit_vnd,water_unit_vnd,is_demo,photo_ids";
+const publicFields = "id,campus_id,slug,title,description,rent_vnd,area,approx_lat,approx_lng,availability,confirmed_at,expires_at,deposit_vnd,recurring_vnd,one_time_vnd,electricity_unit_vnd,water_unit_vnd,is_demo,photo_ids,amenities";
 export const managedFields = publicFields + ",owner_id,review_status";
 export type Listing = CostFields & {
   id: string; campus_id: string; slug: string; title: string; description: string; area: string;
   approx_lat: number; approx_lng: number; availability: "available" | "rented";
-  confirmed_at: string; expires_at: string; is_demo: boolean; photo_ids: string[];
+  confirmed_at: string; expires_at: string; is_demo: boolean; photo_ids: string[]; amenities: Amenity[];
 };
 export type ManagedListing = Listing & {
   owner_id: string;

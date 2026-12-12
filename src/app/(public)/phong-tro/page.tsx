@@ -1,35 +1,55 @@
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { House } from "lucide-react";
-import { visibleListings } from "@/features/listings/data";
+import { campusOptions } from "@/features/listings/data";
 import { RoomCard } from "@/features/listings/presentation";
-export const metadata = { title: "Phòng trọ" };
+import { searchRooms } from "@/features/search/data";
+import { amenities, amenityKeys, filterLink, parseFilters, radii } from "@/features/search/filters";
+import { ApproximateMap } from "@/features/search/map";
+
+export const metadata = { title: "Tìm phòng trọ gần TDMU", robots: { index: false, follow: true } };
 export const dynamic = "force-dynamic";
-export default async function Listings({ searchParams }: { searchParams: Promise<{ "trang-thai"?: string; "gia-toi-da"?: string; xep?: string }> }) {
-  const params = await searchParams;
-  const onlyVacant = params["trang-thai"] === "con-trong";
-  const raw = params["gia-toi-da"];
-  const max = typeof raw === "string" && /^\d{1,9}$/.test(raw) ? Number(raw) : null;
-  const sort = params.xep === "gia-tang" ? "gia-tang" : "moi";
-  const listings = await visibleListings();
-  const items = listings?.filter((item) => (!onlyVacant || item.availability === "available") && (max === null || item.rent_vnd <= max)) ?? null;
-  if (sort === "gia-tang") items?.sort((a, b) => a.rent_vnd - b.rent_vnd);
+export default async function Listings({ searchParams }: { searchParams: Promise<Record<string,string|string[]|undefined>> }) {
+  const f = parseFilters(await searchParams);
+  const [result,campuses] = await Promise.all([searchRooms(f),campusOptions()]);
+  const items = result?.items;
+  const url = filterLink(f);
+  const reset = filterLink(parseFilters({}), { onlyVacant: f.onlyVacant });
+  const filtered = !!(f.q || f.area || f.campus || f.maxRent !== null || f.radiusKm || f.facilities.length);
   return <section className="subpage listing-stack">
     <div className="student-trail"><Link href="/" className="back">← Trang chủ</Link><Link href="/tai-khoan" className="back">Góc sinh viên →</Link></div>
-    <div className="listing-heading"><div><div className="eyebrow">Quanh trường TDMU</div><h1>{onlyVacant ? "Phòng còn trống" : "Phòng trọ"}</h1><p>Xem tình trạng phòng, ngày xác nhận và chi phí trước khi đi xem.</p></div>{items && items.length > 0 && <span className="listing-badge">{items.length} tin hiển thị</span>}</div>
+    <div className="listing-heading"><div><div className="eyebrow">Quanh trường TDMU</div><h1>{f.onlyVacant ? "Phòng còn trống" : "Tìm phòng trọ"}</h1><p>Tìm theo khu vực, giá thuê, tiện nghi và khoảng cách xấp xỉ đến cơ sở.</p></div></div>
     <nav className="student-tabs" aria-label="Trạng thái phòng">
-      <Link href="/phong-tro?trang-thai=con-trong" aria-current={onlyVacant ? "page" : undefined}>Còn phòng</Link>
-      <Link href="/phong-tro" aria-current={!onlyVacant ? "page" : undefined}>Tất cả phòng</Link>
+      <Link href={filterLink(f,{onlyVacant:true,page:1})} aria-current={f.onlyVacant ? "page" : undefined}>Còn phòng</Link>
+      <Link href={filterLink(f,{onlyVacant:false,page:1})} aria-current={!f.onlyVacant ? "page" : undefined}>Tất cả phòng</Link>
     </nav>
-    <form action="/phong-tro" method="get" className="student-budget rental-filters">
-      {onlyVacant && <input type="hidden" name="trang-thai" value="con-trong"/>}
-      <label>Tiền thuê tối đa (₫/tháng)<input type="number" min="0" max="999999999" step="1" name="gia-toi-da" defaultValue={max ?? ""} placeholder="Chưa chọn mức giá"/></label>
-      <label>Sắp xếp<select name="xep" defaultValue={sort}><option value="moi">Xác nhận gần nhất</option><option value="gia-tang">Tiền thuê thấp trước</option></select></label>
-      <Button type="submit">Áp dụng</Button>
-      {(max !== null || sort !== "moi") && <Link href={onlyVacant ? "/phong-tro?trang-thai=con-trong" : "/phong-tro"} className="back">Bỏ lọc</Link>}
+    <form action="/phong-tro" method="get" className="listing-surface listing-form search-filters">
+      {f.onlyVacant && <input type="hidden" name="trang-thai" value="con-trong"/>}
+      {f.mode === "map" && <input type="hidden" name="xem" value="ban-do"/>}
+      <div className="listing-grid-two">
+        <label>Từ khóa<input name="q" defaultValue={f.q} maxLength={80} placeholder="Ví dụ: phong co gac"/></label>
+        <label>Khu vực<input name="khu-vuc" defaultValue={f.area} maxLength={60} placeholder="Ví dụ: Phú Lợi"/></label>
+        <label>Tiền thuê tối đa (₫/tháng)<input type="number" min="0" max="999999999" step="1" name="gia-toi-da" defaultValue={f.maxRent ?? ""} placeholder="Chưa chọn mức giá"/></label>
+        <label>Cơ sở<select name="co-so" defaultValue={f.campus ?? ""}><option value="">Tất cả cơ sở</option>{campuses.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
+        <label>Bán kính xấp xỉ<select name="ban-kinh" defaultValue={f.radiusKm ?? ""}><option value="">Không giới hạn</option>{radii.map((km) => <option key={km} value={km}>Trong {km} km</option>)}</select></label>
+        <label>Sắp xếp<select name="xep" defaultValue={f.sort}><option value="moi">Xác nhận gần nhất</option><option value="gia-tang">Tiền thuê thấp trước</option><option value="gan-nhat">Gần cơ sở trước</option></select></label>
+      </div>
+      <fieldset><legend>Tiện nghi</legend><div className="search-amenities">{amenityKeys.map((a) => <label key={a} className="listing-check"><input type="checkbox" name="tien-nghi" value={a} defaultChecked={f.facilities.includes(a)}/>{amenities[a]}</label>)}</div></fieldset>
+      <div className="listing-inline"><Button type="submit">Áp dụng</Button>{(filtered || f.sort !== "moi") && <Link href={reset} className="back">Bỏ lọc</Link>}</div>
+      <small>Giá lọc chỉ là tiền thuê, chưa gồm phí. Bán kính tính từ mốc cơ sở gắn với tin, theo đường chim bay.</small>
     </form>
-    {!items ? <div className="empty"><h2>Chưa tải được tin phòng</h2><p>Vui lòng quay lại sau.</p></div> : items.length === 0 ?
-      <div className="empty"><House size={36}/><h2>{max !== null ? "Không có phòng khớp mức giá" : onlyVacant ? "Chưa có tin còn phòng" : "Chưa có tin phòng được duyệt"}</h2><p>{max !== null ? "Thử tăng mức tiền thuê tối đa hoặc bỏ lọc." : "Tin mới sẽ xuất hiện ở đây sau khi được duyệt."}</p></div> :
-      <div className="room-grid">{items.map((item) => <RoomCard item={item} key={item.id}/>)}</div>}
+    <nav className="student-tabs" aria-label="Cách hiển thị">
+      <Link href={filterLink(f,{mode:"list"})} aria-current={f.mode === "list" ? "page" : undefined}>Danh sách</Link>
+      <Link href={filterLink(f,{mode:"map"})} aria-current={f.mode === "map" ? "page" : undefined}>Bản đồ xấp xỉ</Link>
+    </nav>
+    {items?.length && f.mode === "map" ? <ApproximateMap items={items} campuses={campuses} url={url}/> : null}
+    {!items ? <div className="empty"><h2>Chưa tải được tin phòng</h2><p>Vui lòng thử lại sau. Không có kết quả giả thay thế.</p></div> : items.length === 0 ?
+      <div className="empty"><House size={36}/><h2>{filtered ? "Không có phòng khớp bộ lọc" : f.onlyVacant ? "Chưa có tin còn phòng" : "Chưa có tin phòng được duyệt"}</h2><Link href={reset} className="back">Về trang đầu hoặc bỏ lọc</Link></div> :
+      <div className="room-grid">{items.map((item) => <RoomCard item={item} key={item.id} distanceMeters={item.distance_m} backUrl={url}/>)}</div>}
+    {result && (f.page > 1 || result.hasNext) && <nav className="listing-inline" aria-label="Phân trang">
+      {f.page > 1 && <Link href={filterLink(f,{page:f.page-1})} className="back">← Trang trước</Link>}
+      <span>Trang {f.page}</span>
+      {result.hasNext && <Link href={filterLink(f,{page:f.page+1})} className="back">Trang sau →</Link>}
+    </nav>}
   </section>;
 }

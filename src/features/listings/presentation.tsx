@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Camera, MapPin } from "lucide-react";
 import { estimate, usage, vnd } from "./costs";
+import { amenities, distanceLabel } from "@/features/search/filters";
 import { photoUrl, type Listing, type ManagedListing } from "./data";
 export const reviewNames = { pending: "Chờ duyệt", approved: "Đã duyệt", rejected: "Từ chối", hidden: "Đã ẩn" };
 export const roomNames = { available: "Còn phòng", rented: "Đã thuê" };
@@ -38,15 +39,18 @@ export function Costs({ item }: { item: Listing }) {
     <p>Ước tính cho {usage.renters} người, {usage.electricity} kWh điện và {usage.water} m³ nước/tháng nếu đã có đơn giá. Không cộng tiền cọc vào chi phí tháng.</p>
   </div>;
 }
-export function RoomCard({ item }: { item: Listing }) {
+export function RoomCard({ item, distanceMeters, backUrl }: { item: Listing; distanceMeters?: number; backUrl?: string }) {
+  const href = `/phong-tro/${item.slug}` + (backUrl ? `?quay-ve=${encodeURIComponent(backUrl)}` : "");
   return <article className="room-card">
     <Photo item={item} photo={item.photo_ids[0]} />
     <div className="room-card-body"><Badges item={item}/>
-      <h2><Link href={`/phong-tro/${item.slug}`}>{item.title}</Link></h2>
+      <h2><Link href={href}>{item.title}</Link></h2>
       <p className="listing-inline"><MapPin size={15} aria-hidden="true"/> {item.area}</p>
       <strong>{vnd(item.rent_vnd)} <small>/ tháng</small></strong>
+      {distanceMeters !== undefined && <p>{distanceLabel(distanceMeters)} theo đường chim bay đến cơ sở</p>}
+      {!!item.amenities?.length && <div className="search-badges">{item.amenities.map((key) => <span key={key}>{amenities[key]}</span>)}</div>}
       <p>Xác nhận {dateLabel(item.confirmed_at)}</p>
-      <Link href={`/phong-tro/${item.slug}`} className="back" aria-label={`Xem phòng: ${item.title}`}>Xem chi tiết →</Link>
+      <Link href={href} className="back" aria-label={`Xem phòng: ${item.title}`}>Xem chi tiết →</Link>
     </div>
   </article>;
 }

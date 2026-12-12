@@ -3,6 +3,7 @@ import { useActionState } from "react";
 import { Button } from "@/components/ui/button";
 import { review, saveListing, setAvailability, type Result } from "./actions";
 import type { ManagedListing } from "./data";
+import { amenities, amenityKeys } from "@/features/search/filters";
 
 const empty: Result = {};
 function Feedback({ state }: { state: Result }) {
@@ -34,6 +35,7 @@ export function ListingForm({ item, campuses, photos, photosEnabled }: { item?: 
     <fieldset><legend>Chi phí (VND)</legend><p>Điền 0 nếu chắc chắn miễn phí. Để trống nếu chưa biết. Đừng ghi số điện thoại hay địa chỉ chi tiết trong mô tả.</p>
       <div className="listing-grid-two">{money.map(([key, title, required]) => <label key={key}>{title}<input required={required} type="number" min={required ? 1 : 0} step="1" name={key} defaultValue={item?.[key] ?? ""} /></label>)}</div>
     </fieldset>
+    <fieldset><legend>Tiện nghi</legend><div className="search-amenities">{amenityKeys.map((key) => <label className="listing-check" key={key}><input type="checkbox" name="amenities" value={key} defaultChecked={item?.amenities.includes(key)}/>{amenities[key]}</label>)}</div></fieldset>
     <fieldset><legend>Ảnh phòng</legend>{photos}<label>Chọn ảnh phòng<input name="photos" type="file" disabled={!photosEnabled} multiple accept="image/jpeg,image/png,image/webp" /></label><p>Tối đa 3 ảnh, mỗi ảnh 2 MB và mỗi lượt gửi tối đa 3,5 MB. Chỉ dùng ảnh bạn có quyền đăng; ảnh chờ duyệt không công khai.</p>{!photosEnabled && <p>Kho ảnh chưa bật trên môi trường này. Bạn vẫn có thể lưu tin không kèm ảnh.</p>}</fieldset>
     <label className="listing-check"><input name="is_demo" type="checkbox" defaultChecked={item?.is_demo} /> Đây là tin mẫu, không phải phòng thật</label>
     <Feedback state={state}/><Button disabled={pending || campuses.length === 0}>{pending ? "Đang lưu…" : "Lưu và gửi duyệt"}</Button>

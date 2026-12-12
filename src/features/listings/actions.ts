@@ -4,6 +4,7 @@ import { normalizePhoto } from "./normalize-photo";
 import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { currentRole, photoBucket, photoPath } from "./data";
+import { isAmenity } from "@/features/search/filters";
 import { availability, fields, photoBytes, photoId, photoLimit, transition } from "./validation";
 
 export type Result = { error?: string; done?: string };
@@ -53,8 +54,9 @@ export async function saveListing(id: string | null, _state: Result, form: FormD
   // Supabase's GĐ1 column grant does not allow choosing arbitrary database IDs.
   // New rows are created first as pending. An upload failure never publishes a partial row.
   let persistedId = listingId;
+  const amenities = [...new Set(form.getAll("amenities").filter(isAmenity))];
   const payload = {
-    ...val.data, approx_lat: Math.round(Number(lat) * 100) / 100, approx_lng: Math.round(Number(lng) * 100) / 100,
+    ...val.data, amenities, approx_lat: Math.round(Number(lat) * 100) / 100, approx_lng: Math.round(Number(lng) * 100) / 100,
     ...fresh(),
   };
   if (!id) {
