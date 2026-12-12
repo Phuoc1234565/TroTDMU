@@ -72,6 +72,10 @@ test("chủ trọ ghi hợp đồng, điện nước và hóa đơn; chỉ ngư�
     await tenantPage.getByRole("button",{name:"In bảng hóa đơn"}).click();
     await expect(tenantPage.locator("body")).toHaveAttribute("data-print-requested", "true");
     const nav=tenantPage.getByRole("navigation", {name:"Điều hướng góc sinh viên"});
+    await tenantPage.emulateMedia({ media: "print" });
+    await expect(nav).toBeHidden();
+    await expect(card.getByRole("heading")).toBeVisible();
+    await tenantPage.emulateMedia({ media: "screen" });
     await nav.getByRole("link",{name:"Điện nước"}).click();
     await expect(card.getByText("100 → 120 kWh")).toBeVisible();
     await nav.getByRole("link",{name:"Hợp đồng"}).click();

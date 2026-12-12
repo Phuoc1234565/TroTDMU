@@ -13,13 +13,24 @@ test("sinh viên đi từ tổng quan đến chi tiết phòng và về hồ sơ
   await page.getByRole("button", { name: "Đăng nhập" }).click();
   await expect(page.getByRole("navigation", { name: "Điều hướng góc sinh viên" })).toBeVisible({ timeout: 45000 });
   await expect(page.getByRole("heading", { name: "Phòng còn trống" })).toBeVisible();
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
-  await page.setViewportSize({ width: 1280, height: 900 });
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(1280);
+  const nav = page.getByRole("navigation", { name: "Điều hướng góc sinh viên" });
+  await expect(nav.getByRole("link", { name: "Khám phá" })).toHaveAttribute("aria-current", "page");
+  await expect(nav.getByRole("link")).toHaveCount(6);
+  const publicNav = page.getByRole("navigation", { name: "Điều hướng chính" });
+  await expect(publicNav.getByRole("link", { name: "Phòng trống" })).toBeVisible();
+  await expect(publicNav.getByRole("link")).toHaveCount(1);
+  await expect(page.getByText("Tiền thuê/tháng").first()).toBeVisible();
+  await expect(page.getByText("Ước tính/tháng").first()).toBeVisible();
+  await expect(page.getByRole("link", { name: "Xem phòng trống", exact: true })).toHaveAttribute("href", "/phong-tro?trang-thai=con-trong");
+  if (process.env.TRO_STUDENT_SCREENSHOTS) await page.screenshot({ path: "test-results/student-mobile.png", animations: "disabled" });
+  for (const width of [320, 390, 768, 1280]) {
+    await page.setViewportSize({ width, height: 900 });
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+  }
+  if (process.env.TRO_STUDENT_SCREENSHOTS) await page.screenshot({ path: "test-results/student-desktop.png", animations: "disabled" });
   await page.getByRole("link", { name: /^Xem chi phí:/ }).first().click();
   await expect(page.getByRole("heading", { name: "Chi phí phòng" })).toBeVisible();
   await page.getByRole("link", { name: "Góc sinh viên" }).click();
-  const nav = page.getByRole("navigation", { name: "Điều hướng góc sinh viên" });
   await expect(page.getByLabel("Tên hiển thị")).toHaveCount(0);
   await nav.getByRole("link", { name: "Chi phí & đi xem" }).click();
   await expect(page).toHaveURL(/\/tai-khoan\?muc=chi-phi$/);
