@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { campusOptions, photoUrl, visibleListing } from "@/features/listings/data";
+import { campusOptions, currentRole, photoUrl, visibleListing } from "@/features/listings/data";
 import { Badges, Costs, dateLabel, Photo } from "@/features/listings/presentation";
 import { slugPattern } from "@/features/listings/validation";
 import { RoomGallery } from "@/features/search/gallery";
 import { amenities } from "@/features/search/filters";
+import { Favorite, ContactReveal, Report } from "@/features/interactions/forms";
 export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
@@ -16,7 +17,9 @@ export default async function Detail({ params, searchParams }: { params: Promise
   if (slug.length > 140 || !slugPattern.test(slug)) notFound();
   const item = await visibleListing(slug);
   if (!item) notFound();
-  const campus = (await campusOptions()).find((c) => c.id === item.campus_id);
+  const [campuses, account] = await Promise.all([campusOptions(), currentRole()]);
+  const campus = campuses.find((c) => c.id === item.campus_id);
+  const favorite = await account?.client.from("room_favorites").select("listing_id").eq("user_id",account.user.id).eq("listing_id",item.id).maybeSingle();
   const returnTo = (await searchParams)["quay-ve"];
   const back = typeof returnTo === "string" && returnTo.length <= 1200 && /^\/phong-tro(?:\?[\w%&=+.-]*)?$/.test(returnTo) ? returnTo : "/phong-tro";
   return <section className="subpage listing-stack listing-detail">
@@ -28,5 +31,10 @@ export default async function Detail({ params, searchParams }: { params: Promise
     {!!item.amenities?.length && <section className="listing-surface"><h2>Tiện nghi</h2><div className="search-badges">{item.amenities.map((key) => <span key={key}>{amenities[key]}</span>)}</div></section>}
     <section className="listing-surface listing-stack"><h2>Chi phí phòng</h2><Costs item={item}/></section>
     <section className="listing-surface listing-stack"><h2>Về phòng này</h2><p className="listing-description">{item.description}</p></section>
+    <section className="listing-surface listing-stack"><h2>Lưu và liên hệ</h2>{account ? <>
+      <Favorite id={item.id} slug={item.slug} initial={!!favorite?.data}/><Link href="/da-luu" className="back">Xem phòng đã lưu →</Link>
+      {!item.is_demo && item.availability==="available" && <ContactReveal slug={item.slug}/>}
+      <Report slug={item.slug}/>
+    </> : <p><Link className="back" href={"/dang-nhap?next="+encodeURIComponent("/phong-tro/"+item.slug)}>Đăng nhập</Link> để lưu hoặc báo cáo tin{!item.is_demo && item.availability==="available" ? ", và xem số liên hệ nếu chủ trọ đã mở" : ""}.</p>}</section>
   </section>;
 }

@@ -6,6 +6,7 @@ import { AvailabilityForm, ListingForm, ReviewForm } from "./forms";
 import { Badges, Costs, dateLabel, Photo, reviewNames } from "./presentation";
 import { photoId } from "./validation";
 import { vnd } from "./costs";
+import { ContactManage } from "@/features/interactions/forms";
 
 type Query = Promise<{ notice?: string }>;
 export async function Landlord({ searchParams }: { searchParams: Query }) {
@@ -23,6 +24,7 @@ export async function Landlord({ searchParams }: { searchParams: Query }) {
       <div><Badges item={item} review={item.review_status}/><h2>{item.title}</h2><p>{item.area} · {vnd(item.rent_vnd)}/tháng</p>
       <p>Xác nhận {dateLabel(item.confirmed_at)} · Hết hạn {dateLabel(item.expires_at)}</p>
       <div className="listing-inline"><Link className="back" href={`/chu-tro/${item.id}`}>Sửa tin</Link>{item.review_status === "approved" && new Date(item.expires_at) > new Date() && <Link className="back" href={`/phong-tro/${item.slug}`}>Xem tin công khai</Link>}</div>
+      {new Date(item.expires_at) <= new Date() && <p className="listing-notice">Tin hết hạn hiển thị. Chọn tình trạng và bấm Cập nhật tình trạng để xác nhận lại.</p>}
       <AvailabilityForm item={item}/></div>
     </article>)}</div>}
     <Link href="/tai-khoan" className="back">← Tài khoản của tôi</Link>
@@ -52,6 +54,7 @@ export async function EditListing({ id, searchParams }: { id?: string; searchPar
     {!campuses.length && <p className="listing-notice" role="alert">Chưa có cơ sở để chọn. Thêm dữ liệu cơ sở trước khi đăng tin.</p>}
     {query?.notice === "anh-loi" && <p className="listing-notice" role="alert">Tin đã lưu ở trạng thái chờ, nhưng ảnh chưa tải xong. Hãy chọn lại ảnh rồi lưu.</p>}
     <ListingForm item={item} campuses={campuses} photos={photos} photosEnabled={Boolean(photoBucket())}/>
+    {item && <ContactManage id={item.id}/>}
   </div>;
 }
 
@@ -67,7 +70,7 @@ export async function Moderation({ searchParams }: { searchParams: Query }) {
   const items = ((q.data ?? []) as unknown as ManagedListing[]).sort((a,b) => byPriority[a.review_status] - byPriority[b.review_status]);
   return <div className="listing-stack">
     <div className="listing-heading"><div><div className="eyebrow">Kiểm duyệt nội dung</div><h1>Khu quản trị</h1><p>Kiểm tra nội dung, ảnh và chi phí. Duyệt tin không đồng nghĩa xác minh phòng thật.</p></div><span className="listing-badge sample">{items.filter((x) => x.review_status === "pending").length} tin đang chờ</span></div>
-    <Link className="back" href="/admin/nguoi-thue">Quản lý hợp đồng và hóa đơn →</Link>
+    <div className="listing-inline"><Link className="back" href="/admin/nguoi-thue">Quản lý hợp đồng và hóa đơn →</Link><Link className="back" href="/admin/bao-cao">Xử lý báo cáo tin →</Link></div>
     {notice === "da-duyet" && <p className="listing-notice" role="status">Đã lưu quyết định và nhật ký duyệt.</p>}
     {q.error ? <p role="alert">Chưa tải được tin quản trị.</p> : !items.length ? <div className="empty"><h2>Chưa có tin để duyệt</h2></div> :
       items.map((item) => { const event = e.data?.find((entry) => entry.listing_id === item.id); return <article className="listing-surface listing-stack" key={item.id}>

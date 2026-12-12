@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Calculator, ChevronRight, Compass, FileText, House, MapPin, Receipt, UserRound, Zap } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Bookmark, Calculator, ChevronRight, Compass, FileText, House, MapPin, Receipt, UserRound, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { signOut } from "@/features/auth/actions";
 import { visibleListings } from "@/features/listings/data";
@@ -78,6 +78,11 @@ async function StudentRooms({ name }: { name?: string }) {
     <Link className={styles.budgetLink} href="/tai-khoan?muc=chi-phi">
       <span className={styles.icon}><Calculator size={22} aria-hidden="true"/></span>
       <span><strong>Tính thử ngân sách</strong><small>So tiền thuê, tiền cọc và phí cần chuẩn bị trước khi đi xem.</small></span>
+      <ChevronRight size={20} aria-hidden="true"/>
+    </Link>
+    <Link className={styles.budgetLink} href="/da-luu">
+      <span className={styles.icon}><Bookmark size={22} aria-hidden="true"/></span>
+      <span><strong>Phòng đã lưu</strong><small>Xem lại những phòng bạn đang cân nhắc.</small></span>
       <ChevronRight size={20} aria-hidden="true"/>
     </Link>
   </>;

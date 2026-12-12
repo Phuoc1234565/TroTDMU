@@ -3,6 +3,8 @@ export const areas = ["/tai-khoan", "/chu-tro", "/admin"] as const;
 export type Area = (typeof areas)[number];
 const tenantDestinations = ["hop-dong", "dien-nuoc", "hoa-don", "chi-phi", "ho-so"].map((view) => `/tai-khoan?muc=${view}`);
 export function destination(value: unknown): string {
+  if (value === "/da-luu") return value;
+  if (typeof value === "string" && value.length<=150 && /^\/phong-tro\/[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) return value;
   return [...areas, ...tenantDestinations].find((area) => area === value) ?? "/tai-khoan";
 }
 export function canEnter(role: unknown, area: Area) {
