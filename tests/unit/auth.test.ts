@@ -4,6 +4,7 @@ import {
   destination,
   loginFields,
   signupFields,
+  signupSubmission,
   type Area,
 } from "../../src/features/auth/rules";
 it.each([
@@ -46,3 +47,10 @@ it("từ chối email sai", () =>
   expect(
     loginFields.safeParse({ email: "sai", password: "12345678" }).success,
   ).toBe(false));
+
+it("đăng ký chỉ chuyển email và mật khẩu khi nhập lại đúng", () => {
+  const base = { email: "student@example.test", password: "password-123" };
+  const invalid = signupSubmission.safeParse({...base, confirmPassword: "khac-123"});
+  expect(invalid.success).toBe(false);
+  expect(signupSubmission.parse({...base, confirmPassword: base.password})).toEqual(base);
+});

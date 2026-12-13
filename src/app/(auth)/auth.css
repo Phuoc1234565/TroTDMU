@@ -1,0 +1,37 @@
+.auth-stage{padding-block:clamp(1.25rem,5vw,4rem)}
+.auth-shell{max-width:1060px;margin-inline:auto;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);border:1px solid #cbd5c1;border-radius:1.75rem;overflow:hidden;background:#fffef8;box-shadow:0 18px 58px #2b503017}
+.auth-aside{min-width:0;display:flex;flex-direction:column;position:relative;padding:clamp(1.4rem,4vw,2.9rem);background:radial-gradient(ellipse at 85% 5%,#446650,#203c30 62%,#172f25);color:#faf2dc}
+.auth-brand{width:max-content;display:inline-flex;align-items:center;gap:.5rem;background:#ffffff14;border:1px solid #ffffff3e;padding:.47rem .75rem;border-radius:999px;font-weight:700;font-size:.82rem}
+.auth-headline{font-family:Georgia,serif;font-size:clamp(2rem,4.2vw,4rem);line-height:1.01;letter-spacing:-.055em;margin:1.75rem 0 .7rem}
+.auth-headline em{color:#e8c78e;font-weight:400}
+.auth-aside-copy{color:#e1eddc;font-size:.9rem;line-height:1.55}
+.auth-perks{list-style:none;padding:0;margin:1.15rem 0;display:grid;gap:.55rem}
+.auth-perks li{display:flex;gap:.55rem;align-items:center;font-size:.8rem;color:#f5f3e8}
+.auth-perks svg{flex:none;color:#ebc988}
+.auth-art{margin-top:auto;max-width:23rem;border-radius:1rem;overflow:hidden;background:#e0d1ad}
+.auth-art img{display:block;width:100%;height:auto;aspect-ratio:16/8;object-fit:cover}
+.auth-main{min-width:0;padding:clamp(1.2rem,4vw,3rem);display:grid;align-items:center}
+.auth-main .panel{width:100%;min-width:0;max-width:30rem;border:0;background:transparent;padding:0;border-radius:0;margin:0 auto}
+.auth-main .panel h1{margin:.55rem 0 .45rem;color:#173f30;font-weight:700}
+.auth-main .panel .auth-lede{margin:0;color:#536259;font-size:.93rem;line-height:1.6}
+.auth-main .eyebrow{color:#45664f;font-size:.73rem}
+.auth-main .panel form{display:grid;gap:.55rem;margin:1.15rem 0}
+.auth-main .panel label{margin-top:.15rem}
+.auth-main .panel input{width:100%;min-width:0;min-height:48px;margin:0;font-size:16px;border-color:#a5b2a5;border-radius:.7rem}
+.auth-main input:focus-visible,.auth-main button:focus-visible,.auth-main a:focus-visible{outline:2px solid #627e45;outline-offset:3px}
+.auth-password{position:relative;display:flex;align-items:center;min-width:0}
+.auth-password input{padding-right:3.1rem}
+.auth-password button{position:absolute;inset-inline-end:.25rem;min-width:43px;min-height:43px;border:0;background:transparent;color:#365b41;border-radius:.55rem;display:grid;place-items:center;cursor:pointer}
+.auth-password button:hover{background:#ebf0e7}
+.auth-main .panel form>.button{width:100%;min-height:48px;margin:.35rem 0 0}
+.auth-main .panel [role=alert]{margin:.35rem 0;padding:.6rem .75rem;background:#fff3e9;border:1px solid #e9c1ad;border-radius:.65rem;font-size:.86rem;line-height:1.5}
+.auth-switch{border-top:1px solid #dbe3d4;padding-top:.95rem;margin:.95rem 0 0;display:flex;flex-wrap:wrap;gap:.3rem;font-size:.85rem}
+.auth-switch a,.auth-help a{text-decoration:underline;text-underline-offset:.2em}
+.auth-help{margin:.4rem 0 0}
+@media(max-width:760px){
+ .auth-shell{grid-template-columns:1fr;border-radius:1.2rem}
+ .auth-aside{padding:1rem 1.2rem}
+ .auth-headline,.auth-aside-copy,.auth-perks,.auth-art{display:none}
+ .auth-brand{font-size:.82rem}
+ .auth-main{padding:1.15rem}
+}

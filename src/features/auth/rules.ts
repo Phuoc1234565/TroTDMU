@@ -26,5 +26,11 @@ export const signupFields = loginFields.extend({
     .min(8, "Mật khẩu cần ít nhất 8 ký tự.")
     .max(72, "Dùng tối đa 72 ký tự."),
 });
+export const signupSubmission = signupFields
+  .extend({ confirmPassword: z.string().min(1, "Nhập lại mật khẩu.").max(72) })
+  .refine(value => value.password === value.confirmPassword, {
+    path: ["confirmPassword"], message: "Hai mật khẩu không khớp.",
+  })
+  .transform(({email, password}) => ({email, password}));
 export type Confirmation = { email: string; retryAt: number; mailpit?: string };
 export type AuthState = { error?: string; confirmation?: Confirmation };

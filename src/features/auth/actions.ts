@@ -6,7 +6,7 @@ import { confirmationSettings, resendSeconds } from "./email";
 import {
   destination,
   loginFields,
-  signupFields,
+  signupSubmission,
   type AuthState,
 } from "./rules";
 
@@ -72,9 +72,10 @@ export async function authenticate(
   form: FormData,
 ): Promise<AuthState> {
   const signup = mode === "signup";
-  const fields = (signup ? signupFields : loginFields).safeParse({
+  const fields = (signup ? signupSubmission : loginFields).safeParse({
     email: String(form.get("email") ?? "").trim(),
     password: form.get("password"),
+    confirmPassword: form.get("confirmPassword"),
   });
   if (!fields.success) return { error: fields.error.issues[0].message };
   const client = await sessionClient();
