@@ -29,6 +29,8 @@ export async function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     "/tai-khoan/:path*",
+    "/da-luu",
+    "/phong-tro/:slug",
     "/chu-tro/:path*",
     "/admin/:path*",
     "/dang-nhap",

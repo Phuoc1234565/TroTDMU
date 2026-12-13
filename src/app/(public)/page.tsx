@@ -5,6 +5,8 @@ import { Button } from "@/components/ui/button";
 import { visibleListings } from "@/features/listings/data";
 import { RoomCard } from "@/features/listings/presentation";
 
+import { publicMetadata, siteDescription } from "@/lib/seo";
+export const metadata = publicMetadata({path: "/", title: "Tìm phòng trọ quanh trường", description: siteDescription});
 export const dynamic = "force-dynamic";
 export default async function Home() {
   const rooms = await visibleListings();

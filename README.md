@@ -1,6 +1,21 @@
-# TrọTDMU · Giai đoạn 1
+# TrọTDMU
 
-Nền tảng tìm phòng cho sinh viên Đại học Thủ Dầu Một. Trang chủ và danh sách giới thiệu mở cho khách. Đăng ký qua email tạo hồ sơ sinh viên. Ba trang riêng kiểm tra phiên và vai trò trên server mỗi lần truy cập. Đây là dự án sinh viên độc lập. Hình minh họa trên trang chủ được vẽ bằng CSS.
+Nền tảng tìm phòng cho sinh viên Đại học Thủ Dầu Một. Trang chủ và danh sách giới thiệu mở cho khách. Đăng ký qua email tạo hồ sơ sinh viên. Ba trang riêng kiểm tra phiên và vai trò trên server mỗi lần truy cập. Đây là dự án sinh viên độc lập. Hình minh họa trang chủ không phải ảnh phòng cho thuê.
+
+## Xem dự án
+
+[**Ảnh giao diện đầy đủ theo vai trò**](docs/screenshots/README.md) · [Video demo 86 giây](docs/media/TroTDMU-GD5-Demo.mp4) · [Nghiệm thu và phát hành](docs/gd5-release.md)
+
+| Sinh viên | Chủ trọ | Quản trị |
+| --- | --- | --- |
+| [![Góc sinh viên](docs/screenshots/student-home.webp)](docs/screenshots/student-home.webp) | [![Khu chủ trọ](docs/screenshots/landlord-home.webp)](docs/screenshots/landlord-home.webp) | [![Khu quản trị](docs/screenshots/admin-moderation.webp)](docs/screenshots/admin-moderation.webp) |
+
+- **Khách:** tìm phòng theo giá, khu vực, tiện nghi và khoảng cách xấp xỉ.
+- **Sinh viên:** lưu phòng, báo cáo tin, xem hợp đồng, tiền điện nước và hóa đơn.
+- **Chủ trọ:** đăng/sửa tin, cập nhật tình trạng và quản lý liên hệ riêng.
+- **Quản trị:** kiểm duyệt tin, xử lý báo cáo và quản lý hồ sơ người thuê.
+
+Ảnh và video dùng dữ liệu mẫu, không phải tin chào thuê.
 
 ## Chạy trên Windows / PowerShell
 

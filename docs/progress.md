@@ -33,3 +33,7 @@ Tổng cộng 34 ca tự động đạt trên môi trường local. Quy trình p
 ## Bàn giao sang GĐ2
 
 GĐ2 mới nối form đăng/sửa, màn duyệt, upload ảnh riêng, trường chi phí và trang chi tiết với các quyền DB trên. Khi bổ sung trường được công khai, cập nhật projection, trigger chuyển về pending và kiểm thử tương ứng. Liên hệ và địa chỉ chính xác cần đường truy cập riêng. GĐ1 được triển khai tại workspace local.
+
+## GĐ5 · Hoàn thiện bản portfolio
+
+Xem [bằng chứng nghiệm thu, giới hạn và quy trình phát hành](gd5-release.md) cùng [ảnh giao diện theo vai trò](screenshots/README.md).

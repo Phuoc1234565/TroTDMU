@@ -1,0 +1,53 @@
+name: Verify TroTDMU
+on:
+  push:
+    branches: [main, "feat/**"]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: verify-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+env:
+  NEXT_TELEMETRY_DISABLED: "1"
+  TRO_ENABLE_INDEXING: "false"
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint && pnpm typecheck && pnpm test && pnpm build
+  local-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: corepack enable
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - name: Start isolated Supabase stack and create fixtures
+        run: |
+          pnpm exec supabase start -x imgproxy,studio,logflare,vector,realtime,edge-runtime,postgres-meta,supavisor > /tmp/tro-local-start.log 2>&1 || { echo "Supabase local did not start"; exit 1; }
+          node scripts/local-env.mjs
+          node scripts/local-photo-env.mjs
+          pnpm db:seed
+      - name: Verify PostgreSQL policies and workflow
+        run: |
+          pnpm test:db
+          for suite in supabase/tests/room-search.sql supabase/tests/room-interactions.sql; do
+            docker exec -i supabase_db_trotdmu-gd1 psql -U postgres -d postgres -v ON_ERROR_STOP=1 -f - < "$suite"
+          done
+      - run: pnpm build && pnpm test:e2e
+      - name: Stop the local stack
+        if: always()
+        run: pnpm exec supabase stop --project-id trotdmu-gd1

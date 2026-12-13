@@ -1,3 +1,5 @@
+import { cache } from "react";
+import { publicMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { campusOptions, currentRole, photoUrl, visibleListing } from "@/features/listings/data";
@@ -7,15 +9,24 @@ import { RoomGallery } from "@/features/search/gallery";
 import { amenities } from "@/features/search/filters";
 import { Favorite, ContactReveal, Report } from "@/features/interactions/forms";
 export const dynamic = "force-dynamic";
+const lookup = cache(visibleListing);
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const item = slug.length <= 140 && slugPattern.test(slug) ? await visibleListing(slug) : null;
-  return { title: item?.title ?? "Không tìm thấy phòng", robots: { index: false, follow: false } };
+  const item = slug.length <= 140 && slugPattern.test(slug) ? await lookup(slug) : null;
+  if (!item) return { title: "Không tìm thấy phòng", robots: { index: false, follow: false } };
+  return publicMetadata({
+    path: "/phong-tro/" + item.slug,
+    title: item.title,
+    description: item.is_demo
+      ? "Tin phòng minh họa cho dự án TrọTDMU, không phải lời chào thuê."
+      : "Xem tiền thuê, tiền cọc, chi phí điện nước và tình trạng xác nhận của phòng trên TrọTDMU.",
+    indexable: !item.is_demo,
+  });
 }
 export default async function Detail({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<Record<string,string|string[]|undefined>> }) {
   const { slug } = await params;
   if (slug.length > 140 || !slugPattern.test(slug)) notFound();
-  const item = await visibleListing(slug);
+  const item = await lookup(slug);
   if (!item) notFound();
   const [campuses, account] = await Promise.all([campusOptions(), currentRole()]);
   const campus = campuses.find((c) => c.id === item.campus_id);

@@ -7,9 +7,17 @@ import { searchRooms } from "@/features/search/data";
 import { amenities, amenityKeys, filterLink, parseFilters, radii } from "@/features/search/filters";
 import { ApproximateMap } from "@/features/search/map";
 
-export const metadata = { title: "Tìm phòng trọ gần TDMU", robots: { index: false, follow: true } };
+import { publicMetadata } from "@/lib/seo";
+type SearchParams = Promise<Record<string,string|string[]|undefined>>;
+export async function generateMetadata({searchParams}: {searchParams: SearchParams}) {
+  return publicMetadata({
+    path: "/phong-tro", title: "Tìm phòng trọ gần TDMU",
+    description: "Lọc phòng còn trống theo khu vực, giá thuê, tiện nghi và khoảng cách xấp xỉ đến cơ sở.",
+    indexable: Object.keys(await searchParams).length === 0,
+  });
+}
 export const dynamic = "force-dynamic";
-export default async function Listings({ searchParams }: { searchParams: Promise<Record<string,string|string[]|undefined>> }) {
+export default async function Listings({ searchParams }: { searchParams: SearchParams }) {
   const f = parseFilters(await searchParams);
   const [result,campuses] = await Promise.all([searchRooms(f),campusOptions()]);
   const items = result?.items;
