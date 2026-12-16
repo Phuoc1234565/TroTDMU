@@ -2,17 +2,24 @@
 
 Website giúp sinh viên Đại học Thủ Dầu Một **tìm phòng còn trống, tính trước tiền thuê và chi phí dọn vào**. Người đang thuê có thể xem hợp đồng, chỉ số điện nước và hóa đơn. Đây là dự án sinh viên độc lập, không phải website chính thức của trường và không nhận thanh toán hay tiền cọc.
 
-[Ảnh giao diện đầy đủ](docs/screenshots/README.md) · [Video demo 86 giây](docs/media/TroTDMU-GD5-Demo.mp4) · [Chạy local](docs/local-development.md) · [Quy trình phát hành](docs/gd5-release.md)
+[Ảnh giao diện đầy đủ](docs/screenshots/README.md) · [Video demo 32 giây](docs/media/TroTDMU-Demo-Giao-Dien-Moi.mp4) · [Chạy local](docs/local-development.md) · [Quy trình phát hành](docs/gd5-release.md)
 
 ## Ảnh giao diện tổng quan
 
-| Khách: tìm phòng | Sinh viên: góc cá nhân |
+| Trang chủ mới | So sánh phòng và chi phí |
 | --- | --- |
-| [![Trang chủ TrọTDMU](docs/screenshots/guest-home.webp)](docs/screenshots/guest-home.webp) | [![Góc sinh viên TrọTDMU](docs/screenshots/student-home.webp)](docs/screenshots/student-home.webp) |
-| **Chủ trọ: quản lý tin** | **Quản trị: duyệt tin** |
-| [![Danh sách tin của chủ trọ](docs/screenshots/landlord-home.webp)](docs/screenshots/landlord-home.webp) | [![Hàng chờ duyệt dành cho quản trị](docs/screenshots/admin-moderation.webp)](docs/screenshots/admin-moderation.webp) |
+| [![Trang chủ TrọTDMU](docs/screenshots/ban-moi/trang-chu.webp)](docs/screenshots/ban-moi/trang-chu.webp) | [![So sánh phòng](docs/screenshots/ban-moi/so-sanh.webp)](docs/screenshots/ban-moi/so-sanh.webp) |
+| **Sinh viên: góc cá nhân (bản trước)** | **Chủ trọ: quản lý tin (bản trước)** |
+| [![Góc sinh viên](docs/screenshots/student-home.webp)](docs/screenshots/student-home.webp) | [![Danh sách tin của chủ trọ](docs/screenshots/landlord-home.webp)](docs/screenshots/landlord-home.webp) |
+| **Quản trị: duyệt tin (bản trước)** | **Giao diện mới trên điện thoại** |
+| [![Hàng chờ duyệt](docs/screenshots/admin-moderation.webp)](docs/screenshots/admin-moderation.webp) | [![TrọTDMU trên điện thoại](docs/screenshots/ban-moi/mobile.webp)](docs/screenshots/ban-moi/mobile.webp) |
 
-Ảnh chụp từ web đang chạy với dữ liệu minh họa. [Xem đủ 23 ảnh theo vai trò, gồm cả điện thoại](docs/screenshots/README.md).
+Ảnh chụp từ web đang chạy với dữ liệu minh họa. [Xem thêm ảnh bản mới và ảnh theo vai trò](docs/screenshots/README.md).
+
+## Video demo
+
+- [Giao diện mới · 32 giây](docs/media/TroTDMU-Demo-Giao-Dien-Moi.mp4): thao tác thật ở chế độ khách (bật chữ lớn, so sánh phòng, tính tiền ở ghép), có phụ đề tiếng Việt, không có lời dẫn. Không minh họa đăng ký thật.
+- [Demo theo vai trò · bản trước](docs/media/TroTDMU-GD5-Demo.mp4): luồng sinh viên, chủ trọ và quản trị với dữ liệu mẫu.
 
 ## Các giai đoạn
 

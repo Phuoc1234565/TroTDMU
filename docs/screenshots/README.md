@@ -1,5 +1,21 @@
 # TrọTDMU · Ảnh giao diện GĐ5
 
+## Giao diện mới
+
+Các ảnh dưới đây chụp từ bản chạy trên Edge bằng dữ liệu mẫu. Ảnh đăng ký và đăng nhập chỉ minh họa giao diện; chưa xác nhận email qua môi trường online.
+
+| Màn hình | Ảnh |
+| --- | --- |
+| Trang chủ | [Mở ảnh](ban-moi/trang-chu.webp) |
+| Chữ lớn | [Mở ảnh](ban-moi/chu-lon.webp) |
+| So sánh phòng | [Mở ảnh](ban-moi/so-sanh.webp) |
+| Tính chi phí ở ghép | [Mở ảnh](ban-moi/tinh-chi-phi.webp) |
+| Điện thoại | [Mở ảnh](ban-moi/mobile.webp) |
+| Đăng nhập | [Mở ảnh](ban-moi/dang-nhap.webp) |
+| Đăng ký | [Mở ảnh](ban-moi/dang-ky.webp) |
+
+## Thư viện theo vai trò (giao diện bản trước)
+
 23 ảnh chụp trực tiếp trên bản production build chạy trong môi trường thử riêng: 19 màn hình desktop và 4 bản điện thoại. Dữ liệu tài khoản, phòng, hợp đồng, hóa đơn và báo cáo đều giả lập. Chọn ảnh để xem kích thước đầy đủ.
 
 [Về README](../../README.md) · [Video demo](../media/TroTDMU-GD5-Demo.mp4)
