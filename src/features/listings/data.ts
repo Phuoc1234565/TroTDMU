@@ -52,4 +52,5 @@ export async function campusOptions() {
   return (result?.data ?? []) as { id: string; name: string; latitude: number; longitude: number }[];
 }
 export const photoPath = (listingId: string, photoId: string) => `${listingId}/${photoId}.webp`;
-export const photoUrl = (slug: string, photoId: string) => `/anh-phong/${slug}/${photoId}`;
+export const serverNowMs = () => Date.now();
+export { photoUrl } from "./photo-url";
