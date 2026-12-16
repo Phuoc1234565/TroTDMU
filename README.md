@@ -2,7 +2,7 @@
 
 Website giúp sinh viên Đại học Thủ Dầu Một **tìm phòng còn trống, tính trước tiền thuê và chi phí dọn vào**. Người đang thuê có thể xem hợp đồng, chỉ số điện nước và hóa đơn. Đây là dự án sinh viên độc lập, không phải website chính thức của trường và không nhận thanh toán hay tiền cọc.
 
-[Ảnh giao diện đầy đủ](docs/screenshots/README.md) · [Video demo 32 giây](docs/media/TroTDMU-Demo-Giao-Dien-Moi.mp4) · [Chạy local](docs/local-development.md) · [Quy trình phát hành](docs/gd5-release.md)
+[Ảnh giao diện đầy đủ](docs/screenshots/README.md) · [Video demo 2 phút 12 giây](docs/media/TroTDMU-Demo-Chi-Tiet.mp4) · [Chạy local](docs/local-development.md) · [Quy trình phát hành](docs/gd5-release.md)
 
 ## Ảnh giao diện tổng quan
 
@@ -18,7 +18,8 @@ Website giúp sinh viên Đại học Thủ Dầu Một **tìm phòng còn trố
 
 ## Video demo
 
-- [Giao diện mới · 32 giây](docs/media/TroTDMU-Demo-Giao-Dien-Moi.mp4): thao tác thật ở chế độ khách (bật chữ lớn, so sánh phòng, tính tiền ở ghép), có phụ đề tiếng Việt, không có lời dẫn. Không minh họa đăng ký thật.
+- [Demo chi tiết · 2 phút 12 giây](docs/media/TroTDMU-Demo-Chi-Tiet.mp4): 18 cảnh từ tìm và so sánh phòng đến hợp đồng, điện nước, hóa đơn, đăng tin và duyệt tin. Giọng AI tiếng Việt, phụ đề sáng theo lời đọc. [Phụ đề SRT](docs/media/TroTDMU-Demo-Chi-Tiet.vi.srt) · [Ghi chú và nguồn](docs/media/TroTDMU-Demo-Chi-Tiet.md).
+- [Tóm tắt giao diện mới · 32 giây](docs/media/TroTDMU-Demo-Giao-Dien-Moi.mp4): thao tác thật ở chế độ khách (bật chữ lớn, so sánh phòng, tính tiền ở ghép), có phụ đề tiếng Việt, không có lời dẫn. Không minh họa đăng ký thật.
 - [Demo theo vai trò · bản trước](docs/media/TroTDMU-GD5-Demo.mp4): luồng sinh viên, chủ trọ và quản trị với dữ liệu mẫu.
 
 ## Các giai đoạn
