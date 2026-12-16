@@ -62,17 +62,18 @@ after(async () => {
 });
 
 test("anon chỉ đọc projection công khai, không đọc bảng quản lý, hồ sơ hay nhật ký", async () => {
-  const item = await create(a, "projection");
+  const item = await create(a, "projection", { amenities: ["wifi", "private-bath"] });
   assert.deepEqual(await visible(item.id), []);
   value(await moderate(item.id, "approved"));
   const [row] = await visible(item.id);
   assert.deepEqual(
     Object.keys(row).sort(),
-    "id campus_id slug title description rent_vnd area approx_lat approx_lng availability confirmed_at expires_at deposit_vnd recurring_vnd one_time_vnd electricity_unit_vnd water_unit_vnd is_demo photo_ids"
+    "id campus_id slug title description rent_vnd area approx_lat approx_lng availability confirmed_at expires_at deposit_vnd recurring_vnd one_time_vnd electricity_unit_vnd water_unit_vnd is_demo photo_ids amenities"
       .split(" ")
       .sort(),
   );
   assert.equal(row.title, item.title);
+  assert.deepEqual(row.amenities, ["wifi", "private-bath"]);
   for (const table of ["profiles", "listings", "moderation_events"])
     denied(await anon.from(table).select("id"));
   assert.ok((await anon.from("public_listings").select("owner_id")).error);
