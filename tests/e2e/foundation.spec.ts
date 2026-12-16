@@ -42,7 +42,7 @@ for (const width of [390, 1280]) {
     await page.getByLabel("Sắp xếp").selectOption("gia-tang");
     await page.getByRole("button", { name: "Áp dụng" }).click();
     await expect(page.getByRole("heading", {name:"Không có phòng khớp bộ lọc"})).toBeVisible();
-    await page.getByRole("link", { name: "Bỏ lọc" }).click();
+    await page.locator("form").filter({ has: page.getByLabel("Sắp xếp") }).getByRole("link", { name: "Bỏ lọc", exact: true }).click();
     await expect(page.getByLabel("Tiền thuê tối đa (₫/tháng)")).toBeEmpty();
   });
 }
@@ -157,7 +157,7 @@ test("đăng ký và xác nhận email qua hộp thư local", async ({
   await expect(page).toHaveURL(/\/dang-nhap$/);
   await page.goto(href);
   await expect(page.getByRole("main").getByRole("alert")).toContainText(
-    "đã dùng hoặc đã hết hạn",
+    "Liên kết đã dùng hoặc hết hạn.",
   );
   await fillAccount(page, account);
   await page.getByRole("button", { name: "Đăng nhập" }).click();
