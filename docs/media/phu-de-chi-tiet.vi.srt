@@ -1,0 +1,703 @@
+1
+00:00:00,155 --> 00:00:02,619
+Đây là TrọTDMU, một website tìm phòng gần
+
+2
+00:00:02,619 --> 00:00:04,561
+trường và quản lý phòng đang cho thuê.
+
+3
+00:00:04,561 --> 00:00:06,144
+Video đi từ phía khách và sinh viên
+
+4
+00:00:06,144 --> 00:00:08,166
+tới phía chủ trọ và quản trị. Mọi
+
+5
+00:00:08,166 --> 00:00:09,869
+tài khoản và hóa đơn trên màn hình
+
+6
+00:00:09,869 --> 00:00:11,751
+đều là dữ liệu mẫu. Các đoạn có
+
+7
+00:00:11,751 --> 00:00:13,334
+nhãn bản trước là thao tác đã quay
+
+8
+00:00:13,334 --> 00:00:14,370
+từ giao diện cũ.
+
+9
+00:00:15,528 --> 00:00:17,390
+Ở trang chủ, khách có thể chọn ngay
+
+10
+00:00:17,390 --> 00:00:19,131
+mức giá dưới hai triệu, phòng có máy
+
+11
+00:00:19,131 --> 00:00:21,092
+lạnh hoặc có nhà vệ sinh riêng. Trong
+
+12
+00:00:21,092 --> 00:00:23,013
+danh sách, mình chọn khu vực Phú Hòa
+
+13
+00:00:23,013 --> 00:00:24,895
+rồi kiểm tra các tin phù hợp. Nhìn
+
+14
+00:00:24,895 --> 00:00:27,016
+tiền thuê trước để lọc, sau đó xem
+
+15
+00:00:27,016 --> 00:00:28,717
+con số ước tính hàng tháng để biết
+
+16
+00:00:28,717 --> 00:00:30,473
+mình có thực sự đủ ngân sách không.
+
+17
+00:00:31,537 --> 00:00:33,333
+Từ danh sách phòng, mở bản đồ để
+
+18
+00:00:33,333 --> 00:00:35,274
+xem vị trí tương đối so với trường
+
+19
+00:00:35,274 --> 00:00:36,775
+và dùng bộ lọc nếu muốn thu hẹp
+
+20
+00:00:36,775 --> 00:00:38,576
+khu vực. Khoảng cách hiển thị là đường
+
+21
+00:00:38,576 --> 00:00:40,338
+chim bay, không phải độ dài đường chạy
+
+22
+00:00:40,338 --> 00:00:42,379
+xe. Địa chỉ công khai chỉ mang tính
+
+23
+00:00:42,379 --> 00:00:44,400
+khu vực. Muốn biết vị trí chính xác
+
+24
+00:00:44,400 --> 00:00:46,101
+để đi xem, hãy hẹn trực tiếp với
+
+25
+00:00:46,101 --> 00:00:46,717
+chủ trọ.
+
+26
+00:00:47,802 --> 00:00:49,724
+Mình bấm So sánh trên các thẻ phòng,
+
+27
+00:00:49,724 --> 00:00:51,787
+rồi mở bảng đối chiếu. Có thể đặt
+
+28
+00:00:51,787 --> 00:00:53,530
+tối đa ba phòng cạnh nhau. Chỗ màu
+
+29
+00:00:53,530 --> 00:00:55,032
+xanh đánh dấu mức thấp nhất trong nhóm
+
+30
+00:00:55,032 --> 00:00:57,235
+đang xem. Một phòng rẻ hơn mỗi tháng
+
+31
+00:00:57,235 --> 00:00:58,837
+vẫn có thể cần chuẩn bị nhiều tiền
+
+32
+00:00:58,837 --> 00:01:01,060
+hơn khi dọn vào, vì còn tiền cọc
+
+33
+00:01:01,060 --> 00:01:02,257
+và các khoản thu một lần.
+
+34
+00:01:03,363 --> 00:01:05,186
+Trong chi tiết phòng, mình đổi từ một
+
+35
+00:01:05,186 --> 00:01:07,049
+sang hai người ở ghép rồi điều chỉnh
+
+36
+00:01:07,049 --> 00:01:09,012
+lượng điện và nước dự kiến. Phép tính
+
+37
+00:01:09,012 --> 00:01:10,634
+hiện cả tổng tiền cả phòng lẫn số
+
+38
+00:01:10,634 --> 00:01:12,497
+tiền chia cho mỗi người. Chi phí này
+
+39
+00:01:12,497 --> 00:01:13,999
+chỉ để lên kế hoạch; hóa đơn thực
+
+40
+00:01:13,999 --> 00:01:15,962
+tế lấy chỉ số đầu kỳ, cuối kỳ
+
+41
+00:01:15,962 --> 00:01:17,258
+và đơn giá theo hợp đồng.
+
+42
+00:01:18,363 --> 00:01:20,466
+Để lưu phòng, sinh viên cần tài khoản.
+
+43
+00:01:20,466 --> 00:01:22,609
+Tại form đăng ký, mình nhập tên, email,
+
+44
+00:01:22,609 --> 00:01:24,131
+rồi gõ mật khẩu lần thứ hai để
+
+45
+00:01:24,131 --> 00:01:26,254
+tránh gõ nhầm. Có thể bật biểu tượng
+
+46
+00:01:26,254 --> 00:01:28,116
+con mắt để kiểm tra. Đăng ký thật
+
+47
+00:01:28,116 --> 00:01:30,059
+còn một bước xác nhận qua thư. Bản
+
+48
+00:01:30,059 --> 00:01:31,761
+quay này chỉ minh họa biểu mẫu, không
+
+49
+00:01:31,761 --> 00:01:33,318
+xác nhận thư đã gửi thành công.
+
+50
+00:01:34,385 --> 00:01:36,188
+Khi tài khoản đã sẵn sàng, mình đăng
+
+51
+00:01:36,188 --> 00:01:38,192
+nhập để vào Góc sinh viên. Chủ trọ
+
+52
+00:01:38,192 --> 00:01:39,815
+và quản trị có khu làm việc riêng,
+
+53
+00:01:39,815 --> 00:01:41,619
+không dùng chung màn hình thao tác. Việc
+
+54
+00:01:41,619 --> 00:01:43,242
+phân vai trò cũng quyết định trang và
+
+55
+00:01:43,242 --> 00:01:45,060
+dữ liệu nào tài khoản được quyền xem.
+
+56
+00:01:46,135 --> 00:01:47,858
+Mình quay lại tin muốn cân nhắc, bấm
+
+57
+00:01:47,858 --> 00:01:49,660
+lưu rồi mở mục Đã lưu. Danh sách
+
+58
+00:01:49,660 --> 00:01:51,363
+này giúp theo dõi nhiều phòng mà không
+
+59
+00:01:51,363 --> 00:01:53,166
+phải tìm lại từng lượt. Với phòng có
+
+60
+00:01:53,166 --> 00:01:55,068
+thông tin liên hệ và đã được duyệt,
+
+61
+00:01:55,068 --> 00:01:56,350
+người đăng nhập có thể chủ động yêu
+
+62
+00:01:56,350 --> 00:01:58,173
+cầu hiện liên hệ, thay vì thấy số
+
+63
+00:01:58,173 --> 00:01:59,590
+điện thoại ngay ngoài trang khách.
+
+64
+00:02:00,717 --> 00:02:02,438
+Nếu thấy giá hiển thị không khớp hoặc
+
+65
+00:02:02,438 --> 00:02:04,419
+tin có dấu hiệu sai, người dùng đã
+
+66
+00:02:04,419 --> 00:02:05,900
+đăng nhập có thể gửi báo cáo từ
+
+67
+00:02:05,900 --> 00:02:07,942
+trang chi tiết. Chọn lý do rõ ràng
+
+68
+00:02:07,942 --> 00:02:09,923
+để quản trị dễ kiểm tra. Đây là
+
+69
+00:02:09,923 --> 00:02:11,544
+bước gửi phản hồi, khác với mục Đã
+
+70
+00:02:11,544 --> 00:02:13,625
+lưu. Tin chỉ bị ẩn sau khi quản
+
+71
+00:02:13,625 --> 00:02:15,386
+trị kiểm tra và thực hiện thao tác
+
+72
+00:02:15,386 --> 00:02:15,822
+ẩn.
+
+73
+00:02:16,927 --> 00:02:18,689
+Trong Góc sinh viên, công cụ ngân sách
+
+74
+00:02:18,689 --> 00:02:20,512
+giúp tách tiền phòng, tiện ích và phần
+
+75
+00:02:20,512 --> 00:02:22,494
+phải chuẩn bị lúc vào. Mình dùng một
+
+76
+00:02:22,494 --> 00:02:24,036
+mức mẫu rồi chỉnh theo tình hình của
+
+77
+00:02:24,036 --> 00:02:26,239
+mình. Trước khi đi xem, mở danh sách
+
+78
+00:02:26,239 --> 00:02:27,902
+kiểm tra và đánh dấu các việc như
+
+79
+00:02:27,902 --> 00:02:29,744
+xác nhận tiền cọc, xem đồng hồ điện
+
+80
+00:02:29,744 --> 00:02:31,582
+nước và hỏi những khoản phí định kỳ.
+
+81
+00:02:32,662 --> 00:02:34,339
+Khi đã thuê phòng, người thuê sử dụng
+
+82
+00:02:34,339 --> 00:02:35,781
+mã liên kết trong hồ sơ để quản
+
+83
+00:02:35,781 --> 00:02:37,885
+trị nối tài khoản với hợp đồng. Sau
+
+84
+00:02:37,885 --> 00:02:39,487
+khi được liên kết, mục Hợp đồng cho
+
+85
+00:02:39,487 --> 00:02:41,350
+biết mình đang ở phòng nào, thời hạn
+
+86
+00:02:41,350 --> 00:02:43,132
+ra sao và phải đóng bao nhiêu tiền
+
+87
+00:02:43,132 --> 00:02:45,035
+cọc. Tài khoản chỉ thấy hợp đồng gắn
+
+88
+00:02:45,035 --> 00:02:46,052
+với hồ sơ của mình.
+
+89
+00:02:47,120 --> 00:02:49,076
+Tại mục Điện nước, mình xem riêng hai
+
+90
+00:02:49,076 --> 00:02:51,058
+thẻ điện và nước. Ví dụ, lấy chỉ
+
+91
+00:02:51,058 --> 00:02:52,759
+số cuối kỳ trừ chỉ số đầu kỳ
+
+92
+00:02:52,759 --> 00:02:54,801
+để ra lượng sử dụng. Nhân lần lượt
+
+93
+00:02:54,801 --> 00:02:56,081
+với đơn giá điện và đơn giá nước
+
+94
+00:02:56,081 --> 00:02:58,063
+sẽ ra hai khoản tiền. Nhờ vậy người
+
+95
+00:02:58,063 --> 00:02:59,624
+thuê có thể đối chiếu từng con số
+
+96
+00:02:59,624 --> 00:03:01,140
+trước khi xem hóa đơn tổng.
+
+97
+00:03:02,238 --> 00:03:03,981
+Hóa đơn gộp tiền thuê, điện, nước và
+
+98
+00:03:03,981 --> 00:03:05,744
+các khoản phí có trong kỳ. Mình mở
+
+99
+00:03:05,744 --> 00:03:07,526
+chi tiết, kiểm tra từng dòng và xem
+
+100
+00:03:07,526 --> 00:03:09,469
+khoản nào chưa thu. Nút in mở bản
+
+101
+00:03:09,469 --> 00:03:11,012
+trình bày gọn để in giấy hoặc lưu
+
+102
+00:03:11,012 --> 00:03:12,974
+thành tập tin. Trạng thái đã thu là
+
+103
+00:03:12,974 --> 00:03:14,597
+ghi nhận của người quản lý, không phải
+
+104
+00:03:14,597 --> 00:03:15,653
+thanh toán trực tuyến.
+
+105
+00:03:16,718 --> 00:03:18,480
+Thử tính một kỳ mẫu. Tiền phòng một
+
+106
+00:03:18,480 --> 00:03:20,221
+triệu tám. Sáu mươi số điện nhân bốn
+
+107
+00:03:20,221 --> 00:03:22,123
+nghìn là hai trăm bốn mươi nghìn. Ba
+
+108
+00:03:22,123 --> 00:03:23,464
+khối nước nhân hai mươi nghìn là sáu
+
+109
+00:03:23,464 --> 00:03:25,305
+mươi nghìn. Cộng phí chung năm mươi nghìn,
+
+110
+00:03:25,305 --> 00:03:26,666
+tổng là hai triệu một trăm năm mươi
+
+111
+00:03:26,666 --> 00:03:28,728
+nghìn đồng. Tiền cọc không tính lại trong
+
+112
+00:03:28,728 --> 00:03:29,643
+hóa đơn tháng.
+
+113
+00:03:30,703 --> 00:03:32,401
+Chuyển sang tài khoản chủ trọ, mình mở
+
+114
+00:03:32,401 --> 00:03:34,043
+form đăng tin mới. Đầu tiên điền nội
+
+115
+00:03:34,043 --> 00:03:35,725
+dung và khu vực. Tiếp theo là giá
+
+116
+00:03:35,725 --> 00:03:37,568
+thuê, tiền cọc, chi phí định kỳ và
+
+117
+00:03:37,568 --> 00:03:39,551
+tiện nghi. Trước khi gửi, kiểm tra ảnh
+
+118
+00:03:39,551 --> 00:03:41,573
+xem trước và tổng chi phí người thuê
+
+119
+00:03:41,573 --> 00:03:43,897
+sẽ thấy. Gửi xong, tin chuyển sang chờ
+
+120
+00:03:43,897 --> 00:03:45,273
+duyệt, chưa hiện cho khách.
+
+121
+00:03:46,403 --> 00:03:48,166
+Ở trang quản lý, chủ trọ lọc để
+
+122
+00:03:48,166 --> 00:03:50,209
+tìm tin đang chờ duyệt, đang hiển thị
+
+123
+00:03:50,209 --> 00:03:52,011
+hoặc cần xác nhận lại. Có hai trạng
+
+124
+00:03:52,011 --> 00:03:53,974
+thái dễ nhầm: được duyệt là chuyện tin
+
+125
+00:03:53,974 --> 00:03:55,776
+có được công khai; còn phòng hay đã
+
+126
+00:03:55,776 --> 00:03:57,779
+thuê nói về tình trạng căn phòng. Khi
+
+127
+00:03:57,779 --> 00:03:59,541
+phòng đã có khách, mình cập nhật để
+
+128
+00:03:59,541 --> 00:04:01,138
+người tìm sau không đi xem uổng.
+
+129
+00:04:02,218 --> 00:04:04,001
+Khi sửa tin, mình cập nhật nội dung
+
+130
+00:04:04,001 --> 00:04:05,804
+và ảnh ở form riêng. Số điện thoại
+
+131
+00:04:05,804 --> 00:04:07,326
+dùng trường liên hệ chứ không chèn vào
+
+132
+00:04:07,326 --> 00:04:09,169
+mô tả công khai. Nếu sửa nội dung
+
+133
+00:04:09,169 --> 00:04:10,992
+công khai của tin đã duyệt, tin có
+
+134
+00:04:10,992 --> 00:04:12,574
+thể trở lại hàng chờ để quản trị
+
+135
+00:04:12,574 --> 00:04:14,557
+xem lại. Khách không thấy bản nháp trong
+
+136
+00:04:14,557 --> 00:04:15,593
+lúc chờ xử lý.
+
+137
+00:04:16,757 --> 00:04:18,458
+Ở khu quản trị, mình lọc tin chờ
+
+138
+00:04:18,458 --> 00:04:20,339
+duyệt và mở xem ảnh, vị trí hiển
+
+139
+00:04:20,339 --> 00:04:22,061
+thị cùng các khoản phí. Tin đạt yêu
+
+140
+00:04:22,061 --> 00:04:23,942
+cầu thì duyệt để khách tìm thấy. Nếu
+
+141
+00:04:23,942 --> 00:04:25,343
+thông tin chưa rõ thì ghi lý do
+
+142
+00:04:25,343 --> 00:04:27,424
+khi từ chối. Với tin cần gỡ khỏi
+
+143
+00:04:27,424 --> 00:04:29,186
+danh sách, quản trị có thể ẩn thay
+
+144
+00:04:29,186 --> 00:04:30,842
+vì đánh dấu nhầm là đã thuê.
+
+145
+00:04:31,912 --> 00:04:33,649
+Khi người dùng báo cáo tin, quản trị
+
+146
+00:04:33,649 --> 00:04:35,532
+mở mục Báo cáo, đọc lý do rồi
+
+147
+00:04:35,532 --> 00:04:37,435
+kiểm tra tin liên quan. Sau khi xem
+
+148
+00:04:37,435 --> 00:04:39,398
+xét, quản trị cập nhật trạng thái để
+
+149
+00:04:39,398 --> 00:04:41,081
+phân biệt việc đang chờ với việc đã
+
+150
+00:04:41,081 --> 00:04:42,923
+xử lý. Chỉ vì có một báo cáo
+
+151
+00:04:42,923 --> 00:04:44,446
+không có nghĩa là hệ thống tự động
+
+152
+00:04:44,446 --> 00:04:45,082
+ẩn tin.
+
+153
+00:04:46,197 --> 00:04:47,658
+Ở mục Người thuê, quản trị chọn đúng
+
+154
+00:04:47,658 --> 00:04:49,519
+hợp đồng rồi lập hóa đơn tháng. Tiền
+
+155
+00:04:49,519 --> 00:04:51,500
+phòng lấy theo hợp đồng đã chọn. Nhập
+
+156
+00:04:51,500 --> 00:04:53,602
+số điện và nước đầu kỳ, cuối kỳ;
+
+157
+00:04:53,602 --> 00:04:55,203
+nếu số cuối thấp hơn số đầu thì
+
+158
+00:04:55,203 --> 00:04:57,284
+biểu mẫu cảnh báo. Mình xem tổng dự
+
+159
+00:04:57,284 --> 00:04:59,446
+kiến trước khi lưu, rồi chỉ chuyển sang
+
+160
+00:04:59,446 --> 00:05:01,122
+đã thu sau khi thực sự nhận tiền.
+
+161
+00:05:02,203 --> 00:05:03,740
+Cuối cùng, mình mở trên điện thoại và
+
+162
+00:05:03,740 --> 00:05:05,683
+thử nút Chữ lớn. Cài đặt được lưu
+
+163
+00:05:05,683 --> 00:05:07,245
+trên trình duyệt để lần sau mở lại
+
+164
+00:05:07,245 --> 00:05:09,388
+vẫn dễ đọc. Tóm lại, khách tìm và
+
+165
+00:05:09,388 --> 00:05:11,191
+so sánh phòng; sinh viên lưu tin và
+
+166
+00:05:11,191 --> 00:05:12,993
+chuẩn bị đi xem; người thuê đối chiếu
+
+167
+00:05:12,993 --> 00:05:14,916
+hóa đơn; chủ trọ và quản trị theo
+
+168
+00:05:14,916 --> 00:05:16,713
+dõi cả tin đăng lẫn việc thu tiền.
+
+169
+00:05:17,862 --> 00:05:19,745
+Nhìn lại toàn bộ luồng. Chủ trọ gửi
+
+170
+00:05:19,745 --> 00:05:21,387
+tin, quản trị duyệt rồi khách mới tìm
+
+171
+00:05:21,387 --> 00:05:23,410
+thấy. Khi khách trở thành người thuê, quản
+
+172
+00:05:23,410 --> 00:05:25,232
+trị nối hợp đồng với tài khoản. Tới
+
+173
+00:05:25,232 --> 00:05:26,675
+kỳ, người quản lý ghi chỉ số và
+
+174
+00:05:26,675 --> 00:05:28,537
+lập hóa đơn để người thuê đối chiếu.
+
+175
+00:05:28,537 --> 00:05:29,859
+Mục đích là giúp cả hai phía biết
+
+176
+00:05:29,859 --> 00:05:31,697
+rõ đang trả khoản gì và vì sao.
